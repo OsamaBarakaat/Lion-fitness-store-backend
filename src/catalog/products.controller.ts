@@ -20,44 +20,103 @@ export class ProductsController {
   @Get()
   @ApiOperation({
     summary:
-      'List products (filterable by vertical: supplements | healthy_meals | equipment, category, brand, deals, bundles, search)',
+      'List products with optional server-side filtering, sorting, and pagination',
   })
-  findAll(
+  async findAll(
     @Query('vertical') vertical?: ProductVertical,
     @Query('categorySlug') categorySlug?: string,
     @Query('brandSlug') brandSlug?: string,
+    @Query('originCode') originCode?: string,
     @Query('isHotDeal') isHotDeal?: string,
     @Query('isNewArrival') isNewArrival?: string,
     @Query('isBundle') isBundle?: string,
+    @Query('maxPrice') maxPrice?: string,
+    @Query('sort') sort?: string,
     @Query('q') q?: string,
+    @Query('page') page?: string,
+    @Query('limit') limit?: string,
     @Query('includeHidden') includeHidden?: string,
   ) {
     const where: Prisma.ProductWhereInput = {};
     if (includeHidden !== 'true') where.isVisible = true;
     if (vertical) where.vertical = vertical;
-    if (categorySlug) where.category = { slug: categorySlug };
+    if (categorySlug) {
+      if (categorySlug === 'hot-deals') {
+        where.isHotDeal = true;
+      } else if (categorySlug === 'bundles') {
+        where.isBundle = true;
+      } else {
+        where.category = { slug: categorySlug };
+      }
+    }
     if (brandSlug) where.brand = { slug: brandSlug };
+    if (originCode) where.originCode = originCode;
     if (isHotDeal === 'true') where.isHotDeal = true;
     if (isNewArrival === 'true') where.isNewArrival = true;
     if (isBundle === 'true') where.isBundle = true;
-    if (q) {
-      where.OR = [
-        { nameEn: { contains: q, mode: 'insensitive' } },
-        { nameAr: { contains: q, mode: 'insensitive' } },
-        { sku: { contains: q, mode: 'insensitive' } },
+    if (maxPrice && !Number.isNaN(Number(maxPrice))) {
+      const maxVal = Number(maxPrice);
+      where.AND = [
+        {
+          OR: [
+            { salePrice: { lte: maxVal } },
+            { AND: [{ salePrice: null }, { price: { lte: maxVal } }] },
+          ],
+        },
       ];
+    }
+    if (q && q.trim()) {
+      const term = q.trim();
+      where.OR = [
+        { nameEn: { contains: term, mode: 'insensitive' } },
+        { nameAr: { contains: term, mode: 'insensitive' } },
+        { shortDescriptionEn: { contains: term, mode: 'insensitive' } },
+        { shortDescriptionAr: { contains: term, mode: 'insensitive' } },
+        { sku: { contains: term, mode: 'insensitive' } },
+        { brand: { name: { contains: term, mode: 'insensitive' } } },
+      ];
+    }
+
+    let orderBy: Prisma.ProductOrderByWithRelationInput = { reviewCount: 'desc' };
+    if (sort === 'rating') orderBy = { rating: 'desc' };
+    else if (sort === 'latest') orderBy = { createdAt: 'desc' };
+    else if (sort === 'price-asc') orderBy = { price: 'asc' };
+    else if (sort === 'price-desc') orderBy = { price: 'desc' };
+
+    const include = {
+      category: true,
+      brand: true,
+      origin: true,
+      variants: true,
+      branchStock: { include: { branch: true } },
+    };
+
+    if (page || limit) {
+      const pageNum = Math.max(1, Number(page) || 1);
+      const limitNum = Math.min(50, Math.max(1, Number(limit) || 12));
+      const [items, total] = await Promise.all([
+        this.prisma.product.findMany({
+          where,
+          include,
+          orderBy,
+          skip: (pageNum - 1) * limitNum,
+          take: limitNum,
+        }),
+        this.prisma.product.count({ where }),
+      ]);
+      return {
+        items,
+        total,
+        page: pageNum,
+        limit: limitNum,
+        totalPages: Math.max(1, Math.ceil(total / limitNum)),
+      };
     }
 
     return this.prisma.product.findMany({
       where,
-      include: {
-        category: true,
-        brand: true,
-        origin: true,
-        variants: true,
-        branchStock: { include: { branch: true } },
-      },
-      orderBy: { createdAt: 'desc' },
+      include,
+      orderBy,
     });
   }
 
