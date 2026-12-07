@@ -1,5 +1,18 @@
-import { PrismaClient, OfferType, ProductVertical, CategoryVertical, SliderPosition, UserRole, AuthProvider, ResetRequestStatus } from '@prisma/client';
+import {
+  PrismaClient,
+  OfferType,
+  ProductVertical,
+  CategoryVertical,
+  SliderPosition,
+  UserRole,
+  AuthProvider,
+  ResetRequestStatus,
+} from '@prisma/client';
 import { randomBytes, scryptSync } from 'crypto';
+import * as fs from 'fs';
+import * as path from 'path';
+
+const prisma = new PrismaClient();
 
 function hashPassword(password: string): string {
   const salt = randomBytes(16).toString('hex');
@@ -7,31 +20,57 @@ function hashPassword(password: string): string {
   return `${salt}:${derived}`;
 }
 
-const prisma = new PrismaClient();
-
 async function main() {
-  console.log('Seeding Lion Fitness Store database...');
+  console.log('Seeding full Lion Fitness Store data into Supabase...');
 
-  // 1. Default Site Settings
+  const raw = fs.readFileSync(path.join(__dirname, 'seed-data.json'), 'utf8');
+  const data = JSON.parse(raw);
+
+  const {
+    CATEGORIES,
+    BRANDS,
+    ORIGINS,
+    PRODUCTS,
+    STORE_INFO,
+    STORE_BRANCHES,
+    SHIPPING_ZONES,
+    FREE_SHIPPING_THRESHOLD,
+  } = data;
+
+  // 1. Site Settings
   await prisma.siteSettings.upsert({
     where: { id: 'default' },
-    update: {},
+    update: {
+      slogan: STORE_INFO.slogan,
+      phoneDisplay: STORE_INFO.phoneDisplay,
+      phoneRaw: STORE_INFO.phoneRaw,
+      locationNameEn: STORE_INFO.locationName,
+      locationNameAr: STORE_INFO.locationName,
+      mapsUrl: STORE_INFO.mapsUrl,
+      whatsappUrl: STORE_INFO.whatsappUrl,
+      instagramUrl: STORE_INFO.instagramUrl,
+      facebookUrl: STORE_INFO.facebookUrl,
+      tiktokUrl: STORE_INFO.tiktokUrl,
+      freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+      shippingZones: SHIPPING_ZONES,
+    },
     create: {
       id: 'default',
       storeNameEn: 'Lion Fitness Store',
       storeNameAr: 'لايون فيتنس ستور',
-      slogan: 'Eat. Train. Roar.',
-      phoneDisplay: '010 80 535726',
-      phoneRaw: '01080535726',
+      slogan: STORE_INFO.slogan,
+      phoneDisplay: STORE_INFO.phoneDisplay,
+      phoneRaw: STORE_INFO.phoneRaw,
       email: 'support@lionfitness.eg',
-      locationNameEn: 'Hulk Gym: Al Gohara Center, District 10, First Al Sheikh Zayed, Giza Governorate',
-      locationNameAr: 'Hulk Gym: سنتر الجوهره، الحى العاشر، الشيخ زايد الأولى، محافظة الجيزة',
-      mapsUrl: 'https://maps.google.com/?q=Hulk+Gym+Al+Gohara+Center+District+10+Sheikh+Zayed+Giza',
-      whatsappUrl: 'https://wa.me/201080535726',
-      instagramUrl: 'https://www.instagram.com/lion.fitness.store/',
-      facebookUrl: 'https://facebook.com',
-      tiktokUrl: 'https://tiktok.com',
-      freeShippingThreshold: 4000,
+      locationNameEn: STORE_INFO.locationName,
+      locationNameAr: STORE_INFO.locationName,
+      mapsUrl: STORE_INFO.mapsUrl,
+      whatsappUrl: STORE_INFO.whatsappUrl,
+      instagramUrl: STORE_INFO.instagramUrl,
+      facebookUrl: STORE_INFO.facebookUrl,
+      tiktokUrl: STORE_INFO.tiktokUrl,
+      freeShippingThreshold: FREE_SHIPPING_THRESHOLD,
+      shippingZones: SHIPPING_ZONES,
       showHeroCarousel: true,
       showAnnouncementSlider: true,
       announcementSliderSpeed: 38,
@@ -44,224 +83,299 @@ async function main() {
       showNewArrivals: true,
       showBrandsSection: true,
       showBranchSection: true,
-      shippingZones: [
-        { id: 'pickup', name: { en: 'Pick up from Hulk Gym Branch', ar: 'استلام من فرع هالك جيم' }, eta: { en: 'Same Day', ar: 'نفس اليوم' }, fee: 0 },
-        { id: 'cairo-giza', name: { en: 'Cairo & Giza (Sheikh Zayed / October)', ar: 'القاهرة والجيزة (الشيخ زايد / أكتوبر)' }, eta: { en: 'Fast Delivery (24–48h)', ar: 'توصيل سريع (24–48 ساعة)' }, fee: 70 },
-        { id: 'delta-canal', name: { en: 'Delta & Canal', ar: 'الدلتا والقناة' }, eta: { en: '2–5 Days', ar: '2–5 أيام' }, fee: 80 },
-        { id: 'north-upper', name: { en: 'North Upper Egypt', ar: 'شمال الصعيد' }, eta: { en: '3–5 Days', ar: '3–5 أيام' }, fee: 90 },
-        { id: 'upper-red-sea', name: { en: 'Upper Egypt & Red Sea', ar: 'الصعيد والبحر الأحمر' }, eta: { en: '3–5 Days', ar: '3–5 أيام' }, fee: 110 },
-      ],
     },
   });
 
   // 2. Origin Countries
-  const origins = [
-    { code: 'US', nameEn: 'United States', nameAr: 'الولايات المتحدة', flag: '🇺🇸', count: 12 },
-    { code: 'GB', nameEn: 'United Kingdom', nameAr: 'المملكة المتحدة', flag: '🇬🇧', count: 5 },
-    { code: 'DE', nameEn: 'Germany', nameAr: 'ألمانيا', flag: '🇩🇪', count: 3 },
-    { code: 'EG', nameEn: 'Egypt', nameAr: 'مصر', flag: '🇪🇬', count: 8 },
-  ];
-  for (const o of origins) {
+  const originMap = new Set<string>();
+  for (const o of ORIGINS) {
+    originMap.add(o.code);
     await prisma.originCountry.upsert({
       where: { code: o.code },
-      update: o,
-      create: o,
+      update: {
+        nameEn: o.name.en,
+        nameAr: o.name.ar,
+        flag: o.flag,
+        count: o.count,
+      },
+      create: {
+        code: o.code,
+        nameEn: o.name.en,
+        nameAr: o.name.ar,
+        flag: o.flag,
+        count: o.count,
+      },
     });
   }
-
-  // 3. Flagship Branch
-  const branch = await prisma.branch.upsert({
-    where: { slug: 'sheikh-zayed' },
-    update: {},
-    create: {
-      slug: 'sheikh-zayed',
-      cityEn: 'Sheikh Zayed, Giza',
-      cityAr: 'الشيخ زايد، الجيزة',
-      nameEn: 'Lion Fitness Store — Hulk Gym (Flagship)',
-      nameAr: 'لايون فيتنس ستور — هالك جيم (الفرع الرئيسي)',
-      addressEn: 'Hulk Gym: Al Gohara Center, District 10, First Al Sheikh Zayed, Giza Governorate',
-      addressAr: 'Hulk Gym: سنتر الجوهره، الحى العاشر، الشيخ زايد الأولى، محافظة الجيزة',
-      phone: '010 80 535726',
-      hoursEn: 'Daily 10:00 AM – 12:00 AM',
-      hoursAr: 'يومياً 10:00 ص – 12:00 م',
-      mapsUrl: 'https://maps.google.com/?q=Hulk+Gym+Al+Gohara+Center+District+10+Sheikh+Zayed+Giza',
-      supportsPickup: true,
-      supportsInstallments: true,
-      isActive: true,
-      sortOrder: 1,
-    },
-  });
-
-  // 4. Brands
-  const brandsData = [
-    { slug: 'optimum-nutrition', name: 'Optimum Nutrition', countryEn: 'United States', countryAr: 'الولايات المتحدة', logoText: 'ON', logoImage: '/images/mfs/brand-on.png', accentColor: '#D9FF00', sortOrder: 1 },
-    { slug: 'muscletech', name: 'MuscleTech', countryEn: 'United States', countryAr: 'الولايات المتحدة', logoText: 'MT', logoImage: '/images/mfs/brand-muscletech.png', accentColor: '#24D800', sortOrder: 2 },
-    { slug: 'applied-nutrition', name: 'Applied Nutrition', countryEn: 'United Kingdom', countryAr: 'المملكة المتحدة', logoText: 'AN', logoImage: '/images/mfs/brand-applied.png', accentColor: '#0B7A2F', sortOrder: 3 },
-    { slug: 'dy-nutrition', name: 'DY Nutrition', countryEn: 'United Kingdom', countryAr: 'المملكة المتحدة', logoText: 'DY', accentColor: '#D9FF00', sortOrder: 4 },
-    { slug: 'nutrex', name: 'Nutrex Research', countryEn: 'United States', countryAr: 'الولايات المتحدة', logoText: 'NX', logoImage: '/images/mfs/brand-nutrex.png', accentColor: '#24D800', sortOrder: 5 },
-    { slug: 'red-rex', name: 'Red Rex', countryEn: 'United States', countryAr: 'الولايات المتحدة', logoText: 'RR', logoImage: '/images/mfs/brand-red-rex.png', accentColor: '#D9FF00', sortOrder: 6 },
-    { slug: 'lion-fit-kitchen', name: 'Lion Fit Kitchen', countryEn: 'Egypt', countryAr: 'مصر', logoText: 'LFK', accentColor: '#24D800', sortOrder: 7 },
-    { slug: 'lion-pro-gear', name: 'Lion Pro Gear', countryEn: 'Egypt', countryAr: 'مصر', logoText: 'LPG', accentColor: '#D9FF00', sortOrder: 8 },
-  ];
-  const brandMap: Record<string, string> = {};
-  for (const b of brandsData) {
-    const brand = await prisma.brand.upsert({
-      where: { slug: b.slug },
-      update: b,
-      create: b,
-    });
-    brandMap[b.slug] = brand.id;
-  }
-
-  // 5. Categories & Subcategories
-  const categoriesData = [
-    {
-      slug: 'hot-deals',
-      nameEn: 'Lion Deals',
-      nameAr: 'عروض لايون',
-      vertical: CategoryVertical.deals,
-      iconName: 'Flame',
-      image: '/images/mfs/cat-hot-deals.webp',
-      promoTitleEn: 'Up to 40% Off Lion Hot Deals',
-      promoTitleAr: 'خصومات تصل إلى 40% على أقوى عروض لايون',
-      sortOrder: 1,
-      subs: [
-        { slug: 'flash-deals', labelEn: 'FLASH DEALS', labelAr: 'عروض فلاش' },
-        { slug: 'stack-and-save', labelEn: 'STACK & SAVE', labelAr: 'باقات التوفير' },
-      ],
-    },
-    {
-      slug: 'protein',
-      nameEn: 'Protein',
-      nameAr: 'بروتين',
-      vertical: CategoryVertical.supplements,
-      iconName: 'Dumbbell',
-      railIconImage: '/images/mfs/rail-protein.webp',
-      image: '/images/mfs/cat-protein.webp',
-      promoTitleEn: 'A Wide Variety of Protein Products',
-      promoTitleAr: 'تشكيلة متكاملة من أفضل أنواع البروتين',
-      sortOrder: 2,
-      subs: [
-        { slug: 'whey-isolate', labelEn: 'WHEY PROTEIN ISOLATE', labelAr: 'واي بروتين أيزوليت' },
-        { slug: 'whey-concentrate', labelEn: 'WHEY CONCENTRATE', labelAr: 'واي كونسنتريت' },
-        { slug: 'casein', labelEn: 'CASEIN PROTEIN', labelAr: 'كازين بروتين' },
-      ],
-    },
-    {
-      slug: 'creatine',
-      nameEn: 'Creatine',
-      nameAr: 'كرياتين',
-      vertical: CategoryVertical.supplements,
-      iconName: 'Zap',
-      railIconImage: '/images/mfs/rail-creatine.webp',
-      image: '/images/mfs/cat-creatine.webp',
-      promoTitleEn: 'Strength & ATP Power Formulas',
-      promoTitleAr: 'أقوى تركيبات الكرياتين لزيادة القوة',
-      sortOrder: 3,
-      subs: [
-        { slug: 'monohydrate', labelEn: 'MONOHYDRATE', labelAr: 'مونوهيدرات' },
-        { slug: 'micronized', labelEn: 'MICRONIZED 200 MESH', labelAr: 'ميكرونايزد نقي' },
-      ],
-    },
-    {
-      slug: 'pre-workout',
-      nameEn: 'Pre-Workout',
-      nameAr: 'بري ورك أوت',
-      vertical: CategoryVertical.supplements,
-      iconName: 'Bolt',
-      railIconImage: '/images/mfs/rail-pre.webp',
-      image: '/images/mfs/cat-preworkout.webp',
-      promoTitleEn: 'Explosive Energy, Focus & Pump',
-      promoTitleAr: 'طاقة وتركيز وضخ دم عالي قبل التمرين',
-      sortOrder: 4,
-      subs: [
-        { slug: 'high-stimulant', labelEn: 'HIGH STIMULANT', labelAr: 'طاقة عالية' },
-        { slug: 'stim-free', labelEn: 'STIM-FREE PUMP', labelAr: 'ضخ دم بدون كافيين' },
-      ],
-    },
-    {
-      slug: 'amino-acids',
-      nameEn: 'Amino Acids',
-      nameAr: 'أحماض أمينية',
-      vertical: CategoryVertical.supplements,
-      iconName: 'Atom',
-      railIconImage: '/images/mfs/rail-amino.webp',
-      image: '/images/mfs/cat-amino.webp',
-      promoTitleEn: 'Intra-Workout Recovery & Hydration',
-      promoTitleAr: 'استشفاء عضلي وترطيب أثناء التمرين',
-      sortOrder: 5,
-      subs: [
-        { slug: 'bcaa', labelEn: 'BCAA 2:1:1', labelAr: 'أحماض BCAA' },
-        { slug: 'eaa', labelEn: 'EAA + HYDRATION', labelAr: 'EAA وترطيب' },
-      ],
-    },
-    {
-      slug: 'weight-management',
-      nameEn: 'Weight Management',
-      nameAr: 'تخسيس وحرق دهون',
-      vertical: CategoryVertical.supplements,
-      iconName: 'Scale',
-      railIconImage: '/images/mfs/rail-weight.webp',
-      image: '/images/mfs/cat-weight.webp',
-      promoTitleEn: 'Thermogenic Fat Burners & L-Carnitine',
-      promoTitleAr: 'حوارق دهون وإل-كارنيتين',
-      sortOrder: 6,
-      subs: [
-        { slug: 'thermogenic', labelEn: 'THERMOGENIC', labelAr: 'حوارق حرارية' },
-      ],
-    },
-    {
-      slug: 'healthy-meals',
-      nameEn: 'Healthy Meals',
-      nameAr: 'وجبات صحية',
-      vertical: CategoryVertical.healthy_meals,
-      iconName: 'UtensilsCrossed',
-      image: '/images/cat-meals.png',
-      promoTitleEn: 'Lion Fit Kitchen — Fresh Daily Bowls',
-      promoTitleAr: 'مطبخ لايون — وجبات طازجة يومياً',
-      sortOrder: 7,
-      subs: [
-        { slug: 'lean-cut', labelEn: 'LEAN CUT (44G PROTEIN)', labelAr: 'تنشيف (44 جم بروتين)' },
-        { slug: 'mass-cut', labelEn: 'MASS CUT (62G PROTEIN)', labelAr: 'تضخيم (62 جم بروتين)' },
-      ],
-    },
-    {
-      slug: 'equipment',
-      nameEn: 'Sports Equipment',
-      nameAr: 'معدات رياضية',
-      vertical: CategoryVertical.equipment,
-      iconName: 'Award',
-      image: '/images/cat-equipment.png',
-      promoTitleEn: 'Pro Home & Commercial Gym Gear',
-      promoTitleAr: 'معدات الجيم المنزلي والتجاري الاحترافية',
-      sortOrder: 8,
-      subs: [
-        { slug: 'adjustable-dumbbells', labelEn: 'ADJUSTABLE DUMBBELLS', labelAr: 'دمبلز قابلة للتعديل' },
-        { slug: 'fid-benches', labelEn: 'FID WEIGHT BENCHES', labelAr: 'بنشات تمارين احترافية' },
-      ],
-    },
-  ];
-
-  const catMap: Record<string, string> = {};
-  for (const c of categoriesData) {
-    const { subs, ...catFields } = c;
-    const cat = await prisma.category.upsert({
-      where: { slug: c.slug },
-      update: catFields,
-      create: catFields,
-    });
-    catMap[c.slug] = cat.id;
-
-    for (let i = 0; i < subs.length; i++) {
-      await prisma.subCategory.upsert({
-        where: { categoryId_slug: { categoryId: cat.id, slug: subs[i].slug } },
-        update: { ...subs[i], sortOrder: i + 1 },
-        create: { ...subs[i], categoryId: cat.id, sortOrder: i + 1 },
+  for (const p of PRODUCTS) {
+    if (!originMap.has(p.originCode)) {
+      originMap.add(p.originCode);
+      await prisma.originCountry.upsert({
+        where: { code: p.originCode },
+        update: {},
+        create: {
+          code: p.originCode,
+          nameEn: p.originName?.en || p.originCode,
+          nameAr: p.originName?.ar || p.originCode,
+          flag: p.originFlag || '🌍',
+          count: 1,
+        },
       });
     }
   }
 
-  // 6. Hero Carousel Slides
+  // 3. Branches
+  const branchMap: Record<string, string> = {};
+  for (let i = 0; i < STORE_BRANCHES.length; i++) {
+    const b = STORE_BRANCHES[i];
+    const branch = await prisma.branch.upsert({
+      where: { slug: b.slug },
+      update: {
+        cityEn: b.city.en,
+        cityAr: b.city.ar,
+        nameEn: b.name.en,
+        nameAr: b.name.ar,
+        addressEn: b.address.en,
+        addressAr: b.address.ar,
+        phone: b.phone,
+        hoursEn: b.hours.en,
+        hoursAr: b.hours.ar,
+        mapsUrl: b.mapsUrl,
+        supportsPickup: b.supportsPickup,
+        supportsInstallments: b.supportsInstallments,
+      },
+      create: {
+        slug: b.slug,
+        cityEn: b.city.en,
+        cityAr: b.city.ar,
+        nameEn: b.name.en,
+        nameAr: b.name.ar,
+        addressEn: b.address.en,
+        addressAr: b.address.ar,
+        phone: b.phone,
+        hoursEn: b.hours.en,
+        hoursAr: b.hours.ar,
+        mapsUrl: b.mapsUrl,
+        supportsPickup: b.supportsPickup,
+        supportsInstallments: b.supportsInstallments,
+        isActive: true,
+        sortOrder: i + 1,
+      },
+    });
+    branchMap[b.id] = branch.id;
+    branchMap[b.slug] = branch.id;
+  }
+
+  // 4. Brands
+  const brandMap: Record<string, string> = {};
+  for (let i = 0; i < BRANDS.length; i++) {
+    const b = BRANDS[i];
+    const brand = await prisma.brand.upsert({
+      where: { slug: b.slug },
+      update: {
+        name: b.name,
+        countryEn: b.country.en,
+        countryAr: b.country.ar,
+        logoText: b.logoText,
+        logoImage: b.logoImage || null,
+        accentColor: b.accentColor,
+        productCount: b.productCount || 0,
+        sortOrder: i + 1,
+      },
+      create: {
+        slug: b.slug,
+        name: b.name,
+        countryEn: b.country.en,
+        countryAr: b.country.ar,
+        logoText: b.logoText,
+        logoImage: b.logoImage || null,
+        accentColor: b.accentColor,
+        productCount: b.productCount || 0,
+        sortOrder: i + 1,
+        isVisible: true,
+      },
+    });
+    brandMap[b.slug] = brand.id;
+  }
+  for (const p of PRODUCTS) {
+    if (!brandMap[p.brandSlug]) {
+      const brand = await prisma.brand.upsert({
+        where: { slug: p.brandSlug },
+        update: { name: p.brandName },
+        create: {
+          slug: p.brandSlug,
+          name: p.brandName,
+          countryEn: p.originName?.en || 'Global',
+          countryAr: p.originName?.ar || 'عالمي',
+          logoText: p.brandName.slice(0, 3).toUpperCase(),
+          accentColor: '#D9FF00',
+          sortOrder: 99,
+          isVisible: true,
+        },
+      });
+      brandMap[p.brandSlug] = brand.id;
+    }
+  }
+
+  // 5. Categories & Subcategories
+  const catMap: Record<string, string> = {};
+  for (let i = 0; i < CATEGORIES.length; i++) {
+    const c = CATEGORIES[i];
+    const cat = await prisma.category.upsert({
+      where: { slug: c.slug },
+      update: {
+        nameEn: c.name.en,
+        nameAr: c.name.ar,
+        vertical: c.vertical as CategoryVertical,
+        iconName: c.iconName,
+        railIconImage: c.railIconImage || null,
+        image: c.image,
+        count: c.count || 0,
+        featuredOnHome: c.featuredOnHome ?? true,
+        promoTitleEn: c.promoTitle?.en || null,
+        promoTitleAr: c.promoTitle?.ar || null,
+        sortOrder: i + 1,
+      },
+      create: {
+        slug: c.slug,
+        nameEn: c.name.en,
+        nameAr: c.name.ar,
+        vertical: c.vertical as CategoryVertical,
+        iconName: c.iconName,
+        railIconImage: c.railIconImage || null,
+        image: c.image,
+        count: c.count || 0,
+        featuredOnHome: c.featuredOnHome ?? true,
+        promoTitleEn: c.promoTitle?.en || null,
+        promoTitleAr: c.promoTitle?.ar || null,
+        sortOrder: i + 1,
+        isVisible: true,
+      },
+    });
+    catMap[c.slug] = cat.id;
+
+    if (Array.isArray(c.subcategories)) {
+      for (let j = 0; j < c.subcategories.length; j++) {
+        const sub = c.subcategories[j];
+        const subSlug = `${sub.slug}-${j + 1}-${sub.label.en.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+        await prisma.subCategory.upsert({
+          where: { categoryId_slug: { categoryId: cat.id, slug: subSlug } },
+          update: {
+            labelEn: sub.label.en,
+            labelAr: sub.label.ar,
+            sortOrder: j + 1,
+          },
+          create: {
+            categoryId: cat.id,
+            slug: subSlug,
+            labelEn: sub.label.en,
+            labelAr: sub.label.ar,
+            sortOrder: j + 1,
+            isVisible: true,
+          },
+        });
+      }
+    }
+  }
+
+  // 6. All 17 Storefront Products + Variants + Reviews + Branch Stock
+  for (const p of PRODUCTS) {
+    const productData = {
+      slug: p.slug,
+      sku: p.sku,
+      vertical: p.vertical as ProductVertical,
+      nameEn: p.name.en,
+      nameAr: p.name.ar,
+      shortDescriptionEn: p.shortDescription.en,
+      shortDescriptionAr: p.shortDescription.ar,
+      descriptionEn: p.description.en,
+      descriptionAr: p.description.ar,
+      categoryId: catMap[p.categorySlug],
+      brandId: brandMap[p.brandSlug],
+      originCode: p.originCode,
+      price: p.price,
+      salePrice: p.salePrice ?? null,
+      discountPercent: p.discountPercent ?? null,
+      isHotDeal: Boolean(p.isHotDeal),
+      isNewArrival: Boolean(p.isNewArrival),
+      isBundle: Boolean(p.isBundle),
+      bundleBadgeEn: p.bundleBadge?.en || null,
+      bundleBadgeAr: p.bundleBadge?.ar || null,
+      tags: p.tags || [],
+      images: p.images || [],
+      rating: p.rating ?? 5.0,
+      reviewCount: p.reviewCount ?? 0,
+      stock: p.stock ?? 0,
+      formationEn: p.formation?.en || null,
+      formationAr: p.formation?.ar || null,
+      serving: p.serving || null,
+      weight: p.weight || null,
+      barcode: p.barcode || null,
+      defaultNutrition: p.defaultNutrition || undefined,
+      defaultMacros: p.defaultMacros || undefined,
+      defaultEquipmentSpecs: p.defaultEquipmentSpecs || undefined,
+      isVisible: true,
+    };
+
+    const prod = await prisma.product.upsert({
+      where: { slug: p.slug },
+      update: productData,
+      create: productData,
+    });
+
+    if (Array.isArray(p.variants)) {
+      for (const v of p.variants) {
+        await prisma.productVariant.upsert({
+          where: { sku: v.sku },
+          update: {
+            productId: prod.id,
+            labelEn: v.label.en,
+            labelAr: v.label.ar,
+            price: v.price,
+            salePrice: v.salePrice ?? null,
+            stock: v.stock ?? 0,
+            swatchColor: v.swatchColor || null,
+            nutritionFacts: v.nutritionFacts || undefined,
+            mealMacros: v.mealMacros || undefined,
+            equipmentSpecs: v.equipmentSpecs || undefined,
+          },
+          create: {
+            productId: prod.id,
+            labelEn: v.label.en,
+            labelAr: v.label.ar,
+            sku: v.sku,
+            price: v.price,
+            salePrice: v.salePrice ?? null,
+            stock: v.stock ?? 0,
+            swatchColor: v.swatchColor || null,
+            nutritionFacts: v.nutritionFacts || undefined,
+            mealMacros: v.mealMacros || undefined,
+            equipmentSpecs: v.equipmentSpecs || undefined,
+          },
+        });
+      }
+    }
+
+    if (Array.isArray(p.branchStock)) {
+      for (const bs of p.branchStock) {
+        const dbBranchId = branchMap[bs.branchId];
+        if (dbBranchId) {
+          await prisma.branchStock.upsert({
+            where: { productId_branchId: { productId: prod.id, branchId: dbBranchId } },
+            update: { inStock: bs.inStock, quantity: bs.quantity },
+            create: {
+              productId: prod.id,
+              branchId: dbBranchId,
+              inStock: bs.inStock,
+              quantity: bs.quantity,
+            },
+          });
+        }
+      }
+    }
+  }
+
+  // 7. Hero Carousel Slides (4 slides from HomeClient.tsx)
   const existingSlides = await prisma.heroCarouselSlide.count();
   if (existingSlides === 0) {
     await prisma.heroCarouselSlide.createMany({
@@ -275,8 +389,8 @@ async function main() {
           badgeAr: 'EAT. TRAIN. ROAR. • خصومات حتى 40%',
           titleEn: 'FUEL YOUR BEAST MODE',
           titleAr: 'أقوى المكملات الأصلية في مصر',
-          subtitleEn: 'Certified global supplements, fresh high-protein meals, and pro gym equipment.',
-          subtitleAr: 'مكملات غذائية معتمدة، وجبات صحية طازجة، ومعدات جيم احترافية.',
+          subtitleEn: 'Certified global supplements, fresh high-protein meals, and pro gym equipment in Sheikh Zayed & nationwide.',
+          subtitleAr: 'مكملات غذائية معتمدة، وجبات صحية طازجة، ومعدات جيم احترافية من الشيخ زايد لجميع أنحاء مصر.',
           ctaEn: 'Shop Lion Deals',
           ctaAr: 'تسوق عروض لايون',
           sortOrder: 1,
@@ -291,8 +405,8 @@ async function main() {
           badgeAr: 'مطبخ لايون • وجبات طازجة يومياً',
           titleEn: 'HIGH-PROTEIN HEALTHY MEALS',
           titleAr: 'وجبات صحية محسوبة السعرات والماكروز',
-          subtitleEn: 'Chef-crafted Chicken, Salmon & Lean Beef bowls with 44g–62g protein.',
-          subtitleAr: 'وجبات دجاج، سلمون ولحوم مشوية طازجة يومياً بنسبة بروتين تصل إلى 62 جم.',
+          subtitleEn: 'Chef-crafted Chicken, Salmon & Lean Beef bowls with 44g–62g protein and zero seed oils.',
+          subtitleAr: 'وجبات دجاج، سلمون ولحوم مشوية طازجة يومياً بنسبة بروتين تصل إلى 62 جم وبدون زيوت مهدرجة.',
           ctaEn: 'Explore Fit Meals',
           ctaAr: 'تصفح الوجبات الصحية',
           sortOrder: 2,
@@ -307,18 +421,34 @@ async function main() {
           badgeAr: 'لايون برو جير • معدات احترافية',
           titleEn: 'BUILD YOUR PRO HOME GYM',
           titleAr: 'جهّز جيمك المنزلي بأعلى جودة',
-          subtitleEn: 'Quick-select adjustable dumbbells, 350kg FID benches, and cast iron kettlebells.',
+          subtitleEn: 'Quick-select adjustable dumbbells, 350kg FID benches, and cast iron kettlebells with up to 5-year warranty.',
           subtitleAr: 'دمبلز قابلة للتعديل، بنشات 350 كجم وكيتل بيل بضمان حتى 5 سنوات.',
           ctaEn: 'Shop Equipment',
           ctaAr: 'تسوق المعدات الرياضية',
           sortOrder: 3,
           isVisible: true,
         },
+        {
+          image: '/images/hero-supplements.jpg',
+          altEn: 'Hulk Gym Sheikh Zayed Flagship & Fast Delivery',
+          altAr: 'فرع هالك جيم الشيخ زايد والتوصيل السريع',
+          href: '/stores',
+          badgeEn: 'HULK GYM • SHEIKH ZAYED',
+          badgeAr: 'هالك جيم • الشيخ زايد',
+          titleEn: 'FAST DELIVERY & BRANCH PICKUP',
+          titleAr: 'توصيل سريع واستلام فوري من الفرع',
+          subtitleEn: 'Visit us inside Hulk Gym, Al Jawhara Center, 10th District, Sheikh Zayed — or call 010 80 535726.',
+          subtitleAr: 'زورنا داخل Hulk Gym بسنتر الجوهره، الحي العاشر، الشيخ زايد — أو اتصل على 010 80 535726.',
+          ctaEn: 'Visit Flagship Store',
+          ctaAr: 'اعرف عنوان الفرع',
+          sortOrder: 4,
+          isVisible: true,
+        },
       ],
     });
   }
 
-  // 7. Slider / Marquee Items
+  // 8. Announcement Slider Items
   const existingSliders = await prisma.sliderItem.count();
   if (existingSliders === 0) {
     await prisma.sliderItem.createMany({
@@ -333,19 +463,19 @@ async function main() {
           isVisible: true,
         },
         {
-          textEn: '100% AUTHENTIC SUPPLEMENTS • BARCODE VERIFIED',
-          textAr: 'مكملات أصلية 100% • مضمونة بالباركود',
-          highlightEn: 'CERTIFIED',
-          highlightAr: 'معتمد',
+          textEn: '50% OFF DELIVERY WHEN PAYING BY E-WALLET',
+          textAr: 'خصم 50% على التوصيل عند الدفع بالمحفظة الإلكترونية',
+          highlightEn: 'PROMO',
+          highlightAr: 'عرض خاص',
           position: SliderPosition.TOP_MARQUEE,
           sortOrder: 2,
           isVisible: true,
         },
         {
-          textEn: 'SAME-DAY PICKUP AT HULK GYM • SHEIKH ZAYED',
-          textAr: 'استلام فوري نفس اليوم من فرع هالك جيم • الشيخ زايد',
-          highlightEn: 'HULK GYM',
-          highlightAr: 'هالك جيم',
+          textEn: '100% AUTHENTIC SUPPLEMENTS • BARCODE VERIFIED',
+          textAr: 'مكملات أصلية 100% • مضمونة بالباركود',
+          highlightEn: 'CERTIFIED',
+          highlightAr: 'معتمد',
           position: SliderPosition.TOP_MARQUEE,
           sortOrder: 3,
           isVisible: true,
@@ -354,440 +484,58 @@ async function main() {
     });
   }
 
-  // 8. 12 Products across Supplements, Healthy Meals & Equipment
-  const sampleProducts = [
+  // 9. Goal Stacks / Offers
+  const goalStacks = [
     {
-      slug: 'optimum-nutrition-gold-standard-whey-5lb',
-      sku: 'ON-GSW-5LB',
-      vertical: ProductVertical.supplements,
-      nameEn: 'Optimum Nutrition Gold Standard 100% Whey 5lb',
-      nameAr: 'أوبتيموم نيوتريشن جولد ستاندرد واي بروتين 5 باوند',
-      shortDescriptionEn: '24g Whey Protein Isolate primary source with 5.5g BCAAs per serving.',
-      shortDescriptionAr: '24 جم بروتين واي أيزوليت مع 5.5 جم أحماض أمينية BCAA.',
-      descriptionEn: 'The world’s best-selling whey protein powder for lean muscle recovery and strength.',
-      descriptionAr: 'أفضل بروتين واي في العالم لبناء العضلات الصافية وسرعة الاستشفاء.',
-      categoryId: catMap['protein'],
-      brandId: brandMap['optimum-nutrition'],
-      originCode: 'US',
-      price: 5200,
-      salePrice: 4650,
-      discountPercent: 11,
-      isHotDeal: true,
-      isNewArrival: false,
-      isBundle: false,
-      tags: ['protein', 'whey', 'isolate', 'optimum-nutrition'],
-      images: ['/images/mfs/prod-on-isolate.webp'],
-      rating: 4.9,
-      reviewCount: 42,
-      stock: 25,
-      serving: '30.4g (73 servings)',
-      weight: '2.27 kg (5 lb)',
-    },
-    {
-      slug: 'muscletech-nitrotech-whey-protein-181kg',
-      sku: 'MT-NITRO-4LB',
-      vertical: ProductVertical.supplements,
-      nameEn: 'MuscleTech Nitro-Tech Whey Protein + Creatine 4lb',
-      nameAr: 'ماسل تك نيتروتك واي بروتين + كرياتين 4 باوند',
-      shortDescriptionEn: '30g ultra-pure protein + 3g Creatine Monohydrate per scoop.',
-      shortDescriptionAr: '30 جم بروتين نقي + 3 جم كرياتين مونوهيدرات في كل سكوب.',
-      descriptionEn: 'Scientifically engineered whey isolate & peptides formula for rapid muscle gain.',
-      descriptionAr: 'تركيبة علمية من الواي أيزوليت والببتيدات لزيادة الكتلة العضلية بسرعة.',
-      categoryId: catMap['protein'],
-      brandId: brandMap['muscletech'],
-      originCode: 'US',
-      price: 4950,
-      salePrice: 4400,
-      discountPercent: 11,
-      isHotDeal: true,
-      isNewArrival: true,
-      isBundle: false,
-      tags: ['protein', 'nitrotech', 'muscletech'],
-      images: ['/images/mfs/prod-nitrotech.webp'],
-      rating: 4.8,
-      reviewCount: 28,
-      stock: 18,
-    },
-    {
-      slug: 'kevin-levrone-gold-iso-whey-2kg',
-      sku: 'KL-ISO-2KG',
-      vertical: ProductVertical.supplements,
-      nameEn: 'Kevin Levrone Gold ISO Whey Isolate 2kg',
-      nameAr: 'كيفين ليفرون جولد أيزو واي بروتين 2 كجم',
-      shortDescriptionEn: 'Zero sugar, ultra-filtered whey isolate for clean cutting phases.',
-      shortDescriptionAr: 'خالي من السكر، واي أيزوليت فائق النقاء لفترات التنشيف.',
-      descriptionEn: 'High biological value whey protein isolate for lean muscle definition.',
-      descriptionAr: 'واي بروتين أيزوليت عالي القيمة الغذائية لعضل صافي بدون دهون.',
-      categoryId: catMap['protein'],
-      brandId: brandMap['optimum-nutrition'],
-      originCode: 'DE',
-      price: 4600,
-      salePrice: null,
-      discountPercent: null,
-      isHotDeal: false,
-      isNewArrival: true,
-      isBundle: false,
-      tags: ['protein', 'isolate', 'cutting'],
-      images: ['/images/mfs/prod-levrone-whey.webp'],
-      rating: 4.7,
-      reviewCount: 15,
-      stock: 14,
-    },
-    {
-      slug: 'red-rex-creatine-monohydrate-300g',
-      sku: 'RR-CREAT-300G',
-      vertical: ProductVertical.supplements,
-      nameEn: 'Red Rex Micronized Creatine Monohydrate 300g',
-      nameAr: 'ريد ريكس كرياتين مونوهيدرات ميكرونايزد 300 جم',
-      shortDescriptionEn: '60 servings of 100% pure 200-mesh micronized creatine for ATP power.',
-      shortDescriptionAr: '60 حصة من الكرياتين الميكرونايزد النقي لزيادة القوة والأداء.',
-      descriptionEn: 'Boosts explosive strength, cellular hydration, and workout endurance.',
-      descriptionAr: 'يعزز القوة الانفجارية والترطيب العضلي والقدرة على التحمل.',
-      categoryId: catMap['creatine'],
-      brandId: brandMap['red-rex'],
-      originCode: 'US',
-      price: 1350,
-      salePrice: 1150,
+      slug: 'lean-muscle-stack',
+      titleEn: 'Lean Muscle',
+      titleAr: 'عضل صافي',
+      subtitleEn: 'Isolate + Creatine + High-Protein Chicken Bowl',
+      subtitleAr: 'أيزوليت بروتين + كرياتين + وجبة دجاج وكينوا',
+      badgeEn: '74g+ Protein • 5g Creatine',
+      badgeAr: '74 جم بروتين + 5 جم كرياتين',
+      type: OfferType.GOAL_STACK,
       discountPercent: 15,
-      isHotDeal: true,
-      isNewArrival: false,
-      isBundle: false,
-      tags: ['creatine', 'strength', 'red-rex'],
-      images: ['/images/mfs/prod-creatine-redrex.webp'],
-      rating: 4.9,
-      reviewCount: 54,
-      stock: 40,
+      bundlePrice: 5985,
+      originalPrice: 6900,
+      image: '/images/mfs/prod-bundle-evolve.webp',
+      productSlugs: [
+        'optimum-nutrition-gold-standard-whey-5lb',
+        'red-rex-creatine-monohydrate-300g',
+        'lion-kitchen-grilled-chicken-quinoa-bowl',
+      ],
+      sortOrder: 1,
     },
     {
-      slug: 'dy-nutrition-blood-and-guts',
-      sku: 'DY-BG-380G',
-      vertical: ProductVertical.supplements,
-      nameEn: 'DY Nutrition Blood & Guts Pre-Workout 380g',
-      nameAr: 'دي واي نيوتريشن بلود آند جتس بري ورك أوت 380 جم',
-      shortDescriptionEn: 'Dorian Yates high-intensity pre-workout with 6g Citrulline & 350mg Caffeine.',
-      shortDescriptionAr: 'بري ورك أوت عالي التركيز بـ 6 جم سيترولين و350 مجم كافيين.',
-      descriptionEn: 'Designed for extreme focus, skin-splitting pumps, and relentless energy.',
-      descriptionAr: 'مصمم لأعلى تركيز وضخ دم قوي وطاقة مستمرة طوال التمرين.',
-      categoryId: catMap['pre-workout'],
-      brandId: brandMap['dy-nutrition'],
-      originCode: 'GB',
-      price: 2150,
-      salePrice: 1890,
+      slug: 'fat-loss-cut-stack',
+      titleEn: 'Fat Loss & Cut',
+      titleAr: 'تنشيف وحرق دهون',
+      subtitleEn: 'Lipo-6 Thermogenic + Amino Fuel + Lean Cut Salmon',
+      subtitleAr: 'حارق دهون ليبو 6 + أحماض أمينية + وجبة سلمون',
+      badgeEn: 'Metabolic Support • 510 kcal',
+      badgeAr: 'رفع معدل الحرق + 42 جم بروتين',
+      type: OfferType.GOAL_STACK,
       discountPercent: 12,
-      isHotDeal: true,
-      isNewArrival: false,
-      isBundle: false,
-      tags: ['pre-workout', 'energy', 'pump'],
-      images: ['/images/mfs/prod-blood-guts.webp'],
-      rating: 4.9,
-      reviewCount: 37,
-      stock: 22,
-    },
-    {
-      slug: 'applied-nutrition-amino-fuel-390g',
-      sku: 'AN-AMINO-390G',
-      vertical: ProductVertical.supplements,
-      nameEn: 'Applied Nutrition Amino Fuel EAA + BCAA 390g',
-      nameAr: 'أبلايد نيوتريشن أمينو فيول EAA + BCAA 390 جم',
-      shortDescriptionEn: '11g full-spectrum amino acids with L-Glutamine & electrolytes.',
-      shortDescriptionAr: '11 جم أحماض أمينية كاملة مع إل-جلوتامين وإلكترولايت للترطيب.',
-      descriptionEn: 'Accelerates intra-workout muscle recovery and prevents muscle breakdown.',
-      descriptionAr: 'يسرّع الاستشفاء العضلي أثناء التمرين ويحمي العضلات من الهدم.',
-      categoryId: catMap['amino-acids'],
-      brandId: brandMap['applied-nutrition'],
-      originCode: 'GB',
-      price: 1750,
-      salePrice: 1550,
-      discountPercent: 11,
-      isHotDeal: false,
-      isNewArrival: true,
-      isBundle: false,
-      tags: ['amino', 'eaa', 'bcaa', 'recovery'],
-      images: ['/images/mfs/prod-applied-amino.webp'],
-      rating: 4.8,
-      reviewCount: 21,
-      stock: 30,
-    },
-    {
-      slug: 'nutrex-lipo-6-black-ultra-concentrate-60-caps',
-      sku: 'NX-LIPO6-60',
-      vertical: ProductVertical.supplements,
-      nameEn: 'Nutrex Lipo-6 Black Ultra Concentrate 60 Caps',
-      nameAr: 'نوتركس ليبو 6 بلاك ألترا كونسنتريت 60 كبسولة',
-      shortDescriptionEn: 'One-pill-only thermogenic fat burner for rapid metabolic support.',
-      shortDescriptionAr: 'حارق دهون حراري فائق التركيز لرفع معدل الأيض وحرق الدهون.',
-      descriptionEn: 'Powerful thermogenic formula supporting appetite control and clean energy.',
-      descriptionAr: 'تركيبة حرارية قوية تساعد على التحكم في الشهية وزيادة الطاقة.',
-      categoryId: catMap['weight-management'],
-      brandId: brandMap['nutrex'],
-      originCode: 'US',
-      price: 1900,
-      salePrice: 1650,
-      discountPercent: 13,
-      isHotDeal: true,
-      isNewArrival: false,
-      isBundle: false,
-      tags: ['fat-burner', 'lipo6', 'weight-loss'],
-      images: ['/images/mfs/prod-lipo6.webp'],
-      rating: 4.7,
-      reviewCount: 33,
-      stock: 19,
-    },
-    {
-      slug: 'lion-kitchen-grilled-chicken-quinoa-bowl',
-      sku: 'LFK-CHK-QUINOA',
-      vertical: ProductVertical.healthy_meals,
-      nameEn: 'Lion Fit Kitchen — Grilled Chicken & Quinoa Power Bowl',
-      nameAr: 'مطبخ لايون — وجبة صدور دجاج مشوية مع كينوا',
-      shortDescriptionEn: '48g clean protein, zero seed oils, fresh macro-counted daily.',
-      shortDescriptionAr: '48 جم بروتين صافي، بدون زيوت مهدرجة، طازجة يومياً.',
-      descriptionEn: 'Marinated grilled chicken breast with organic tri-color quinoa and steamed broccoli.',
-      descriptionAr: 'صدور دجاج متبلة ومشوية مع كينوا عضوية وبروكلي مطهو على البخار.',
-      categoryId: catMap['healthy-meals'],
-      brandId: brandMap['lion-fit-kitchen'],
-      originCode: 'EG',
-      price: 210,
-      salePrice: 185,
-      discountPercent: 12,
-      isHotDeal: true,
-      isNewArrival: true,
-      isBundle: false,
-      tags: ['meal', 'chicken', 'high-protein', 'healthy'],
-      images: ['/images/prod-meal-chicken.jpg'],
-      rating: 4.9,
-      reviewCount: 31,
-      stock: 40,
-      weight: '380g',
-      defaultMacros: {
-        portionWeight: '380g',
-        calories: 460,
-        proteinGrams: 48,
-        carbsGrams: 42,
-        fatsGrams: 9,
-        fiberGrams: 6,
-        sugarGrams: 2,
-        allergens: { en: 'None', ar: 'لا يوجد' },
-        heatingInstructions: { en: 'Microwave for 90 seconds.', ar: 'يسخن في الميكروويف لمدة 90 ثانية.' },
-        ingredients: { en: 'Chicken breast, quinoa, broccoli, olive oil, herbs.', ar: 'صدور دجاج، كينوا، بروكلي، زيت زيتون، أعشاب.' },
-      },
-    },
-    {
-      slug: 'lion-kitchen-teriyaki-salmon-sweet-potato',
-      sku: 'LFK-SLM-SP',
-      vertical: ProductVertical.healthy_meals,
-      nameEn: 'Lion Fit Kitchen — Teriyaki Salmon & Sweet Potato',
-      nameAr: 'مطبخ لايون — وجبة سلمون ترياكي مع بطاطا حلوة',
-      shortDescriptionEn: '42g Omega-3 rich salmon protein with roasted sweet potato.',
-      shortDescriptionAr: '42 جم بروتين سلمون غني بالأوميجا 3 مع بطاطا حلوة مشوية.',
-      descriptionEn: 'Fresh Norwegian salmon fillet glazed in light teriyaki with complex carbs.',
-      descriptionAr: 'فيليه سلمون نرويجي طازج بصلصة الترياكي الخفيفة وكربوهيدرات صحية.',
-      categoryId: catMap['healthy-meals'],
-      brandId: brandMap['lion-fit-kitchen'],
-      originCode: 'EG',
-      price: 340,
-      salePrice: 295,
-      discountPercent: 13,
-      isHotDeal: false,
-      isNewArrival: true,
-      isBundle: false,
-      tags: ['meal', 'salmon', 'omega3', 'healthy'],
-      images: ['/images/prod-meal-salmon.jpg'],
-      rating: 4.9,
-      reviewCount: 24,
-      stock: 25,
-      weight: '360g',
-      defaultMacros: {
-        portionWeight: '360g',
-        calories: 510,
-        proteinGrams: 42,
-        carbsGrams: 38,
-        fatsGrams: 18,
-        fiberGrams: 5,
-        sugarGrams: 4,
-        allergens: { en: 'Fish, Soy', ar: 'سمك، صويا' },
-        heatingInstructions: { en: 'Microwave for 75 seconds.', ar: 'يسخن في الميكروويف لمدة 75 ثانية.' },
-        ingredients: { en: 'Norwegian salmon, sweet potato, asparagus, light teriyaki.', ar: 'سلمون نرويجي، بطاطا حلوة، هليون، صويا لايت.' },
-      },
-    },
-    {
-      slug: 'lion-kitchen-lean-beef-steak-basmati',
-      sku: 'LFK-BEF-BSM',
-      vertical: ProductVertical.healthy_meals,
-      nameEn: 'Lion Fit Kitchen — Lean Beef Sirloin & Basmati Rice',
-      nameAr: 'مطبخ لايون — وجبة ستيك لحم صافي مع أرز بسمتي',
-      shortDescriptionEn: '54g high-iron beef protein for mass & strength recovery.',
-      shortDescriptionAr: '54 جم بروتين لحم صافي عالي الحديد للتضخيم والاستشفاء.',
-      descriptionEn: 'Char-grilled lean sirloin strips served with fragrant basmati rice.',
-      descriptionAr: 'شرائح لحم سيرلوين صافية مشوية مع أرز بسمتي وخضار سوتيه.',
-      categoryId: catMap['healthy-meals'],
-      brandId: brandMap['lion-fit-kitchen'],
-      originCode: 'EG',
-      price: 290,
-      salePrice: null,
-      discountPercent: null,
-      isHotDeal: false,
-      isNewArrival: true,
-      isBundle: false,
-      tags: ['meal', 'beef', 'mass', 'protein'],
-      images: ['/images/prod-meal-steak.jpg'],
-      rating: 4.8,
-      reviewCount: 18,
-      stock: 30,
-      weight: '420g',
-      defaultMacros: {
-        portionWeight: '420g',
-        calories: 590,
-        proteinGrams: 54,
-        carbsGrams: 56,
-        fatsGrams: 14,
-        fiberGrams: 4,
-        sugarGrams: 2,
-        allergens: { en: 'None', ar: 'لا يوجد' },
-        heatingInstructions: { en: 'Microwave for 90 seconds.', ar: 'يسخن في الميكروويف لمدة 90 ثانية.' },
-        ingredients: { en: 'Lean beef sirloin, basmati rice, green beans.', ar: 'لحم سيرلوين صافي، أرز بسمتي، فاصوليا خضراء.' },
-      },
-    },
-    {
-      slug: 'lion-pro-gear-adjustable-dumbbell-24kg',
-      sku: 'LPG-DB-24KG',
-      vertical: ProductVertical.equipment,
-      nameEn: 'Lion Pro Gear — Quick-Select Adjustable Dumbbell 24kg',
-      nameAr: 'لايون برو جير — دمبل قابل للتعديل 24 كجم',
-      shortDescriptionEn: 'Replaces 15 weight pairs from 2.5kg to 24kg with one dial turn.',
-      shortDescriptionAr: 'يغني عن 15 زوج أوزان من 2.5 إلى 24 كجم بلفّة واحدة.',
-      descriptionEn: 'Space-saving commercial-grade adjustable dumbbell with knurled chrome handle.',
-      descriptionAr: 'دمبل احترافي قابل للتعديل موفر للمساحة بمقبض كروم مخرش.',
-      categoryId: catMap['equipment'],
-      brandId: brandMap['lion-pro-gear'],
-      originCode: 'EG',
-      price: 5900,
-      salePrice: 5250,
-      discountPercent: 11,
-      isHotDeal: false,
-      isNewArrival: true,
-      isBundle: false,
-      tags: ['equipment', 'dumbbell', 'home-gym'],
-      images: ['/images/prod-dumbbell.jpg'],
-      rating: 4.8,
-      reviewCount: 19,
-      stock: 12,
-      weight: '24 kg',
-      defaultEquipmentSpecs: {
-        material: { en: 'Cast Iron Plates & Chrome Steel Handle', ar: 'أقراص حديد صب ومقبض فولاذ كروم' },
-        dimensions: '43 x 21 x 23 cm',
-        weightOrCapacity: '2.5 kg – 24 kg (15 increments)',
-        warranty: { en: '2 Years Official Warranty', ar: 'ضمان رسمي لمدة سنتين' },
-        includedAccessories: { en: 'Heavy-duty storage cradle tray', ar: 'قاعدة تخزين متينة' },
-        usageLevel: { en: 'Home & Studio Commercial', ar: 'منزلي وتجاري' },
-      },
-    },
-    {
-      slug: 'lion-pro-gear-heavy-duty-fid-bench',
-      sku: 'LPG-BCH-FID',
-      vertical: ProductVertical.equipment,
-      nameEn: 'Lion Pro Gear — Heavy-Duty FID Weight Bench (350kg)',
-      nameAr: 'لايون برو جير — بنش تمارين احترافي متعدد الزوايا 350 كجم',
-      shortDescriptionEn: '7-position backrest & 3-position seat rated up to 350kg load.',
-      shortDescriptionAr: '7 مستويات للظهر و3 مستويات للمقعد بقدرة تحمل حتى 350 كجم.',
-      descriptionEn: 'Commercial 3mm steel frame FID bench with transport wheels.',
-      descriptionAr: 'بنش تمارين احترافي بهيكل فولاذي سميك وعجلات لسهولة النقل.',
-      categoryId: catMap['equipment'],
-      brandId: brandMap['lion-pro-gear'],
-      originCode: 'EG',
-      price: 6800,
-      salePrice: 6100,
-      discountPercent: 10,
-      isHotDeal: true,
-      isNewArrival: true,
-      isBundle: false,
-      tags: ['equipment', 'bench', 'home-gym'],
-      images: ['/images/prod-bench.jpg'],
-      rating: 4.9,
-      reviewCount: 14,
-      stock: 8,
-      weight: '28 kg',
-      defaultEquipmentSpecs: {
-        material: { en: '3mm Commercial Steel & High-Density Foam', ar: 'فولاذ تجاري 3 مم وإسفنج عالي الكثافة' },
-        dimensions: '132 x 52 x 45 cm',
-        weightOrCapacity: '350 kg Max Load',
-        warranty: { en: '5 Years Frame Warranty', ar: 'ضمان 5 سنوات على الهيكل' },
-        includedAccessories: { en: 'Transport wheels & handle', ar: 'عجلات ومقبض نقل' },
-        usageLevel: { en: 'Commercial & Home Gym', ar: 'تجاري ومنزلي' },
-      },
-    },
-    {
-      slug: 'lion-pro-gear-competition-kettlebell-16kg',
-      sku: 'LPG-KB-16KG',
-      vertical: ProductVertical.equipment,
-      nameEn: 'Lion Pro Gear — Cast Iron Kettlebell 16kg',
-      nameAr: 'لايون برو جير — كيتل بيل حديد صب 16 كجم',
-      shortDescriptionEn: 'Single-piece gravity-cast iron kettlebell with matte powder coat.',
-      shortDescriptionAr: 'كيتل بيل حديد صب قطعة واحدة بطلاء مات مقاوم للانزلاق.',
-      descriptionEn: 'Flat machined base for stability during renegade rows and floor presses.',
-      descriptionAr: 'قاعدة مسطحة لثبات مثالي أثناء التمارين الوظيفية والقوة.',
-      categoryId: catMap['equipment'],
-      brandId: brandMap['lion-pro-gear'],
-      originCode: 'EG',
-      price: 1950,
-      salePrice: null,
-      discountPercent: null,
-      isHotDeal: false,
-      isNewArrival: false,
-      isBundle: false,
-      tags: ['equipment', 'kettlebell', 'functional'],
-      images: ['/images/prod-kettlebell.jpg'],
-      rating: 4.8,
-      reviewCount: 11,
-      stock: 16,
-      weight: '16 kg',
-      defaultEquipmentSpecs: {
-        material: { en: 'Gravity-Cast Iron', ar: 'حديد صب نقي' },
-        dimensions: '21 x 21 x 27 cm',
-        weightOrCapacity: '16 kg',
-        warranty: { en: 'Lifetime Structural Warranty', ar: 'ضمان مدى الحياة على الهيكل' },
-        includedAccessories: { en: 'None', ar: 'لا يوجد' },
-        usageLevel: { en: 'Home & CrossFit Box', ar: 'منزلي وكروس فيت' },
-      },
+      bundlePrice: 3495,
+      originalPrice: 3970,
+      image: '/images/mfs/promo-bogo.webp',
+      productSlugs: [
+        'nutrex-lipo-6-black-ultra-concentrate-60-caps',
+        'applied-nutrition-amino-fuel-390g',
+        'lion-kitchen-teriyaki-salmon-sweet-potato',
+      ],
+      sortOrder: 2,
     },
   ];
-
-  for (const p of sampleProducts) {
-    const prod = await prisma.product.upsert({
-      where: { slug: p.slug },
-      update: p,
-      create: p,
-    });
-    await prisma.branchStock.upsert({
-      where: { productId_branchId: { productId: prod.id, branchId: branch.id } },
-      update: { inStock: true, quantity: p.stock },
-      create: { productId: prod.id, branchId: branch.id, inStock: true, quantity: p.stock },
+  for (const gs of goalStacks) {
+    await prisma.offerBundle.upsert({
+      where: { slug: gs.slug },
+      update: gs,
+      create: { ...gs, isVisible: true },
     });
   }
 
-  // 9. Sample Offer / Bundle
-  await prisma.offerBundle.upsert({
-    where: { slug: 'lean-muscle-stack' },
-    update: {},
-    create: {
-      slug: 'lean-muscle-stack',
-      titleEn: 'Lean Muscle Power Stack',
-      titleAr: 'باقة العضلات الصافية',
-      subtitleEn: 'Gold Standard Whey + Creatine + High-Protein Chicken Bowl',
-      subtitleAr: 'جولد ستاندرد واي + كرياتين + وجبة دجاج عالية البروتين',
-      badgeEn: 'SAVE 15%',
-      badgeAr: 'وفر 15%',
-      type: OfferType.GOAL_STACK,
-      discountPercent: 15,
-      bundlePrice: 4800,
-      originalPrice: 5650,
-      image: '/images/mfs/prod-bundle-evolve.webp',
-      productSlugs: ['optimum-nutrition-gold-standard-whey-5lb', 'red-rex-creatine-monohydrate-300g', 'lion-kitchen-grilled-chicken-quinoa-bowl'],
-      isVisible: true,
-      sortOrder: 1,
-    },
-  });
-
-  // 10. Default Roles & Permissions
+  // 10. Default Roles & Super Admin
   const superRole = await prisma.roleDefinition.upsert({
     where: { slug: 'super-admin' },
     update: {},
@@ -817,30 +565,6 @@ async function main() {
     },
   });
 
-  await prisma.roleDefinition.upsert({
-    where: { slug: 'store-admin' },
-    update: {},
-    create: {
-      slug: 'store-admin',
-      nameEn: 'Store Admin',
-      nameAr: 'مدير المتجر',
-      descriptionEn: 'Manage products, orders, sliders, and password reset requests.',
-      descriptionAr: 'إدارة المنتجات والطلبات والسلايدر وطلبات استعادة كلمة المرور.',
-      permissions: [
-        'products.read',
-        'products.write',
-        'categories.write',
-        'offers.write',
-        'orders.read',
-        'orders.write',
-        'sliders.write',
-        'password_resets.manage',
-      ],
-      isSystem: true,
-    },
-  });
-
-  // 11. Default Super Admin User
   await prisma.user.upsert({
     where: { email: 'superadmin@lionfitness.eg' },
     update: {
@@ -860,7 +584,6 @@ async function main() {
     },
   });
 
-  // 12. Sample Reset Password Requests
   const existingResets = await prisma.passwordResetRequest.count();
   if (existingResets === 0) {
     await prisma.passwordResetRequest.createMany({
@@ -872,18 +595,13 @@ async function main() {
           note: 'Forgot password for my supplement order account.',
           status: ResetRequestStatus.PENDING,
         },
-        {
-          email: 'sara.mohamed@yahoo.com',
-          fullName: 'Sara Mohamed',
-          phone: '01198765432',
-          note: 'Need password reset link for Healthy Meals subscription.',
-          status: ResetRequestStatus.PENDING,
-        },
       ],
     });
   }
 
-  console.log('Seed completed successfully (13 products, Super Admin, Roles & Reset Requests seeded).');
+  console.log(
+    `Full seed completed: ${CATEGORIES.length} categories, ${BRANDS.length} brands, ${PRODUCTS.length} products!`,
+  );
 }
 
 main()

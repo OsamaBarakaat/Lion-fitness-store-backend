@@ -1,0 +1,3097 @@
+{
+  "CATEGORIES": [
+    {
+      "id": "hot-deals",
+      "slug": "hot-deals",
+      "name": {
+        "en": "Lion Deals",
+        "ar": "عروض لايون"
+      },
+      "vertical": "deals",
+      "iconName": "Flame",
+      "image": "/images/mfs/cat-hot-deals.webp",
+      "count": 18,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "Up to 40% Off Lion Hot Deals",
+        "ar": "خصومات تصل إلى 40% على أقوى عروض لايون"
+      },
+      "subcategories": [
+        {
+          "slug": "hot-deals",
+          "label": {
+            "en": "FLASH DEALS",
+            "ar": "عروض فلاش"
+          }
+        },
+        {
+          "slug": "bundles",
+          "label": {
+            "en": "STACK & SAVE",
+            "ar": "باقات التوفير"
+          }
+        },
+        {
+          "slug": "protein",
+          "label": {
+            "en": "DISCOUNTED PROTEIN",
+            "ar": "عروض البروتين"
+          }
+        }
+      ]
+    },
+    {
+      "id": "creatine",
+      "slug": "creatine",
+      "name": {
+        "en": "Creatine",
+        "ar": "كرياتين"
+      },
+      "vertical": "supplements",
+      "iconName": "Zap",
+      "railIconImage": "/images/mfs/rail-creatine.webp",
+      "image": "/images/mfs/cat-creatine.webp",
+      "count": 24,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "Strength & ATP Power Formulas",
+        "ar": "أقوى تركيبات الكرياتين لزيادة القوة"
+      },
+      "subcategories": [
+        {
+          "slug": "creatine",
+          "label": {
+            "en": "MONOHYDRATE",
+            "ar": "مونوهيدرات"
+          }
+        },
+        {
+          "slug": "creatine",
+          "label": {
+            "en": "MICRONIZED 200 MESH",
+            "ar": "ميكرونايزد نقي"
+          }
+        },
+        {
+          "slug": "creatine",
+          "label": {
+            "en": "CREATINE HCL",
+            "ar": "كرياتين HCL"
+          }
+        },
+        {
+          "slug": "creatine",
+          "label": {
+            "en": "COMPLEX",
+            "ar": "كومبليكس"
+          }
+        }
+      ]
+    },
+    {
+      "id": "protein",
+      "slug": "protein",
+      "name": {
+        "en": "Protein",
+        "ar": "بروتين"
+      },
+      "vertical": "supplements",
+      "iconName": "Dumbbell",
+      "railIconImage": "/images/mfs/rail-protein.webp",
+      "image": "/images/mfs/cat-protein.webp",
+      "count": 42,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "A Wide Variety of Protein Products",
+        "ar": "تشكيلة متكاملة من أفضل أنواع البروتين"
+      },
+      "subcategories": [
+        {
+          "slug": "protein",
+          "label": {
+            "en": "WHEY PROTEIN ISOLATE",
+            "ar": "واي بروتين أيزوليت"
+          }
+        },
+        {
+          "slug": "protein",
+          "label": {
+            "en": "HYDROLYZED WHEY",
+            "ar": "هيدروليزد واي"
+          }
+        },
+        {
+          "slug": "protein",
+          "label": {
+            "en": "WHEY CONCENTRATE",
+            "ar": "واي كونسنتريت"
+          }
+        },
+        {
+          "slug": "protein",
+          "label": {
+            "en": "CASEIN PROTEIN",
+            "ar": "كازين بروتين"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-workout",
+      "slug": "pre-workout",
+      "name": {
+        "en": "Pre-Workout",
+        "ar": "بري ورك أوت"
+      },
+      "vertical": "supplements",
+      "iconName": "Bolt",
+      "railIconImage": "/images/mfs/rail-pre.webp",
+      "image": "/images/mfs/cat-preworkout.webp",
+      "count": 19,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "Explosive Energy, Focus & Pump",
+        "ar": "طاقة وتركيز وضخ دم عالي قبل التمرين"
+      },
+      "subcategories": [
+        {
+          "slug": "pre-workout",
+          "label": {
+            "en": "HIGH STIMULANT",
+            "ar": "طاقة عالية"
+          }
+        },
+        {
+          "slug": "pre-workout",
+          "label": {
+            "en": "STIM-FREE PUMP",
+            "ar": "ضخ دم بدون كافيين"
+          }
+        },
+        {
+          "slug": "pre-workout",
+          "label": {
+            "en": "CITRULLINE & BETA-ALANINE",
+            "ar": "سيترولين وبيتا ألانين"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amino-acids",
+      "slug": "amino-acids",
+      "name": {
+        "en": "Amino Acids",
+        "ar": "أحماض أمينية"
+      },
+      "vertical": "supplements",
+      "iconName": "Atom",
+      "railIconImage": "/images/mfs/rail-amino.webp",
+      "image": "/images/mfs/cat-amino.webp",
+      "count": 16,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "Intra-Workout Recovery & Hydration",
+        "ar": "استشفاء عضلي وترطيب أثناء التمرين"
+      },
+      "subcategories": [
+        {
+          "slug": "amino-acids",
+          "label": {
+            "en": "BCAA 2:1:1",
+            "ar": "أحماض BCAA"
+          }
+        },
+        {
+          "slug": "amino-acids",
+          "label": {
+            "en": "EAA + HYDRATION",
+            "ar": "EAA وترطيب"
+          }
+        },
+        {
+          "slug": "amino-acids",
+          "label": {
+            "en": "L-GLUTAMINE",
+            "ar": "إل-جلوتامين"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mass-gainers",
+      "slug": "mass-gainers",
+      "name": {
+        "en": "Mass Gainers",
+        "ar": "ماس جينر"
+      },
+      "vertical": "supplements",
+      "iconName": "TrendingUp",
+      "railIconImage": "/images/mfs/rail-mass.webp",
+      "image": "/images/mfs/cat-mass.webp",
+      "count": 12,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "Clean Weight & Size Gainers",
+        "ar": "زيادة الوزن والكتلة العضلية الصافية"
+      },
+      "subcategories": [
+        {
+          "slug": "mass-gainers",
+          "label": {
+            "en": "HIGH CALORIE GAINER",
+            "ar": "سعرات عالية للتضخيم"
+          }
+        },
+        {
+          "slug": "mass-gainers",
+          "label": {
+            "en": "LEAN MASS",
+            "ar": "لين ماس صافي"
+          }
+        }
+      ]
+    },
+    {
+      "id": "healthy-meals",
+      "slug": "healthy-meals",
+      "name": {
+        "en": "Healthy Meals",
+        "ar": "وجبات صحية"
+      },
+      "vertical": "healthy_meals",
+      "iconName": "UtensilsCrossed",
+      "image": "/images/cat-meals.png",
+      "count": 28,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "Lion Fit Kitchen — Fresh Daily Bowls",
+        "ar": "مطبخ لايون — وجبات طازجة يومياً"
+      },
+      "subcategories": [
+        {
+          "slug": "healthy-meals",
+          "label": {
+            "en": "LEAN CUT (44G PROTEIN)",
+            "ar": "تنشيف (44 جم بروتين)"
+          }
+        },
+        {
+          "slug": "healthy-meals",
+          "label": {
+            "en": "MASS CUT (62G PROTEIN)",
+            "ar": "تضخيم (62 جم بروتين)"
+          }
+        },
+        {
+          "slug": "healthy-meals",
+          "label": {
+            "en": "OMEGA-3 SALMON",
+            "ar": "سلمون أوميجا 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equipment",
+      "slug": "equipment",
+      "name": {
+        "en": "Sports Equipment",
+        "ar": "معدات رياضية"
+      },
+      "vertical": "equipment",
+      "iconName": "Award",
+      "image": "/images/cat-equipment.png",
+      "count": 34,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "Pro Home & Commercial Gym Gear",
+        "ar": "معدات الجيم المنزلي والتجاري الاحترافية"
+      },
+      "subcategories": [
+        {
+          "slug": "equipment",
+          "label": {
+            "en": "ADJUSTABLE DUMBBELLS",
+            "ar": "دمبلز قابلة للتعديل"
+          }
+        },
+        {
+          "slug": "equipment",
+          "label": {
+            "en": "FID WEIGHT BENCHES",
+            "ar": "بنشات تمارين احترافية"
+          }
+        },
+        {
+          "slug": "equipment",
+          "label": {
+            "en": "KETTLEBELLS",
+            "ar": "كيتل بيل"
+          }
+        }
+      ]
+    },
+    {
+      "id": "weight-management",
+      "slug": "weight-management",
+      "name": {
+        "en": "Weight Management",
+        "ar": "تخسيس وحرق دهون"
+      },
+      "vertical": "supplements",
+      "iconName": "Scale",
+      "railIconImage": "/images/mfs/rail-weight.webp",
+      "image": "/images/mfs/cat-weight.webp",
+      "count": 15,
+      "featuredOnHome": true,
+      "promoTitle": {
+        "en": "Thermogenic Fat Burners & L-Carnitine",
+        "ar": "حوارق دهون وإل-كارنيتين"
+      },
+      "subcategories": [
+        {
+          "slug": "weight-management",
+          "label": {
+            "en": "THERMOGENIC",
+            "ar": "حوارق حرارية"
+          }
+        },
+        {
+          "slug": "weight-management",
+          "label": {
+            "en": "L-CARNITINE & CLA",
+            "ar": "كارنيتين و CLA"
+          }
+        }
+      ]
+    },
+    {
+      "id": "health-wellness",
+      "slug": "health-wellness",
+      "name": {
+        "en": "Health & Wellness",
+        "ar": "الصحة والفيتامينات"
+      },
+      "vertical": "supplements",
+      "iconName": "HeartPulse",
+      "railIconImage": "/images/mfs/rail-wellness.webp",
+      "image": "/images/mfs/cat-wellness.webp",
+      "count": 21,
+      "featuredOnHome": false,
+      "promoTitle": {
+        "en": "Vitamins, Omega-3 & Joint Support",
+        "ar": "فيتامينات، أوميجا 3 ودعم المفاصل"
+      },
+      "subcategories": [
+        {
+          "slug": "health-wellness",
+          "label": {
+            "en": "OMEGA-3 FISH OIL",
+            "ar": "أوميجا 3"
+          }
+        },
+        {
+          "slug": "health-wellness",
+          "label": {
+            "en": "MULTIVITAMINS",
+            "ar": "ملتي فيتامين"
+          }
+        }
+      ]
+    },
+    {
+      "id": "healthy-groceries",
+      "slug": "healthy-groceries",
+      "name": {
+        "en": "Healthy Groceries",
+        "ar": "سناكس ووجبات خفيفة"
+      },
+      "vertical": "supplements",
+      "iconName": "Cookie",
+      "image": "/images/mfs/cat-groceries.webp",
+      "count": 14,
+      "featuredOnHome": false,
+      "promoTitle": {
+        "en": "Protein Cookie Dough & Fit Snacks",
+        "ar": "سناكس بروتين وكوكي دو صحي"
+      },
+      "subcategories": [
+        {
+          "slug": "healthy-groceries",
+          "label": {
+            "en": "COOKIE DOUGH",
+            "ar": "كوكي دو بروتين"
+          }
+        },
+        {
+          "slug": "healthy-groceries",
+          "label": {
+            "en": "PROTEIN BARS",
+            "ar": "بروتين بار"
+          }
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "slug": "accessories",
+      "name": {
+        "en": "Accessories",
+        "ar": "إكسسوارات الجيم"
+      },
+      "vertical": "equipment",
+      "iconName": "Shield",
+      "image": "/images/mfs/cat-accessories.webp",
+      "count": 18,
+      "featuredOnHome": false,
+      "promoTitle": {
+        "en": "Shakers, Belts, Straps & Apparel",
+        "ar": "شيكرز، أحزمة ظهر، وإكسسوارات"
+      },
+      "subcategories": [
+        {
+          "slug": "accessories",
+          "label": {
+            "en": "SHAKER BOTTLES",
+            "ar": "شيكر احترافي"
+          }
+        },
+        {
+          "slug": "accessories",
+          "label": {
+            "en": "LIFTING BELTS",
+            "ar": "أحزمة تمرين"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bundles",
+      "slug": "bundles",
+      "name": {
+        "en": "Power Bundles",
+        "ar": "الباقات المجمعة"
+      },
+      "vertical": "bundles",
+      "iconName": "Layers",
+      "image": "/images/mfs/prod-bundle-evolve.webp",
+      "count": 10,
+      "featuredOnHome": false,
+      "promoTitle": {
+        "en": "Save Up to 26% on Stack Bundles",
+        "ar": "وفر حتى 26% على الباقات المجمعة"
+      },
+      "subcategories": [
+        {
+          "slug": "bundles",
+          "label": {
+            "en": "WHEY + CREATINE STACKS",
+            "ar": "باقات البروتين والكرياتين"
+          }
+        }
+      ]
+    }
+  ],
+  "BRANDS": [
+    {
+      "id": "lion-fitness",
+      "slug": "lion-kitchen",
+      "name": "Lion Fitness Store",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "logoText": "LION FITNESS",
+      "logoImage": "/images/logo.jpg",
+      "accentColor": "#0B3D1C",
+      "productCount": 18
+    },
+    {
+      "id": "optimum-nutrition",
+      "slug": "optimum-nutrition",
+      "name": "Optimum Nutrition",
+      "country": {
+        "en": "USA",
+        "ar": "أمريكا"
+      },
+      "logoText": "OPTIMUM NUTRITION",
+      "logoImage": "/images/mfs/brands-dark/brand-on.png",
+      "accentColor": "#151515",
+      "productCount": 14
+    },
+    {
+      "id": "muscletech",
+      "slug": "muscletech",
+      "name": "MuscleTech",
+      "country": {
+        "en": "USA",
+        "ar": "أمريكا"
+      },
+      "logoText": "MUSCLETECH",
+      "logoImage": "/images/mfs/brands-dark/brand-muscletech.png",
+      "accentColor": "#0B7A2F",
+      "productCount": 11
+    },
+    {
+      "id": "applied-nutrition",
+      "slug": "applied-nutrition",
+      "name": "Applied Nutrition",
+      "country": {
+        "en": "UK",
+        "ar": "بريطانيا"
+      },
+      "logoText": "APPLIED NUTRITION",
+      "logoImage": "/images/mfs/brands-dark/brand-applied.png",
+      "accentColor": "#0B3D1C",
+      "productCount": 16
+    },
+    {
+      "id": "kevin-levrone",
+      "slug": "kevin-levrone",
+      "name": "Kevin Levrone",
+      "country": {
+        "en": "Poland",
+        "ar": "بولندا"
+      },
+      "logoText": "KEVIN LEVRONE",
+      "logoImage": "/images/mfs/brands-dark/brand-levrone.png",
+      "accentColor": "#0B3D1C",
+      "productCount": 13
+    },
+    {
+      "id": "nutrex",
+      "slug": "nutrex",
+      "name": "Nutrex Research",
+      "country": {
+        "en": "USA",
+        "ar": "أمريكا"
+      },
+      "logoText": "NUTREX",
+      "logoImage": "/images/mfs/brands-dark/brand-nutrex.png",
+      "accentColor": "#151515",
+      "productCount": 7
+    },
+    {
+      "id": "now-foods",
+      "slug": "now-foods",
+      "name": "NOW Foods",
+      "country": {
+        "en": "USA",
+        "ar": "أمريكا"
+      },
+      "logoText": "NOW FOODS",
+      "logoImage": "/images/mfs/brands-dark/brand-now.png",
+      "accentColor": "#0B7A2F",
+      "productCount": 9
+    },
+    {
+      "id": "red-rex",
+      "slug": "red-rex",
+      "name": "Red Rex / Big Ramy Labs",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "logoText": "BIG RAMY LABS",
+      "logoImage": "/images/mfs/brands-dark/brand-red-rex.png",
+      "accentColor": "#0B7A2F",
+      "productCount": 9
+    },
+    {
+      "id": "muscle-add",
+      "slug": "muscle-add",
+      "name": "Muscle Add",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "logoText": "MUSCLE ADD",
+      "logoImage": "/images/mfs/brands-dark/brand-muscle-add.png",
+      "accentColor": "#151515",
+      "productCount": 12
+    },
+    {
+      "id": "olimp",
+      "slug": "olimp",
+      "name": "Olimp Sport Nutrition",
+      "country": {
+        "en": "Poland",
+        "ar": "بولندا"
+      },
+      "logoText": "OLIMP",
+      "logoImage": "/images/mfs/brands-dark/brand-olimp.png",
+      "accentColor": "#151515",
+      "productCount": 10
+    },
+    {
+      "id": "animal",
+      "slug": "animal",
+      "name": "Animal",
+      "country": {
+        "en": "USA",
+        "ar": "أمريكا"
+      },
+      "logoText": "ANIMAL",
+      "logoImage": "/images/mfs/brands-dark/brand-animal.png",
+      "accentColor": "#151515",
+      "productCount": 8
+    },
+    {
+      "id": "skeleton-nutrition",
+      "slug": "skeleton-nutrition",
+      "name": "Skeleton Nutrition",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "logoText": "SKELETON",
+      "logoImage": "/images/mfs/brands-dark/brand-skeleton.png",
+      "accentColor": "#151515",
+      "productCount": 9
+    },
+    {
+      "id": "marvelous-nutrition",
+      "slug": "marvelous-nutrition",
+      "name": "Marvelous Nutrition",
+      "country": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "logoText": "MARVELOUS",
+      "logoImage": "/images/mfs/brands-dark/brand-marvelous.png",
+      "accentColor": "#0B7A2F",
+      "productCount": 11
+    }
+  ],
+  "ORIGINS": [
+    {
+      "code": "EG",
+      "name": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "flag": "🇪🇬",
+      "count": 373
+    },
+    {
+      "code": "US",
+      "name": {
+        "en": "USA",
+        "ar": "الولايات المتحدة"
+      },
+      "flag": "🇺🇸",
+      "count": 365
+    },
+    {
+      "code": "PL",
+      "name": {
+        "en": "Poland",
+        "ar": "بولندا"
+      },
+      "flag": "🇵🇱",
+      "count": 108
+    },
+    {
+      "code": "UK",
+      "name": {
+        "en": "United Kingdom",
+        "ar": "المملكة المتحدة"
+      },
+      "flag": "🇬🇧",
+      "count": 55
+    },
+    {
+      "code": "DE",
+      "name": {
+        "en": "Germany",
+        "ar": "ألمانيا"
+      },
+      "flag": "🇩🇪",
+      "count": 44
+    },
+    {
+      "code": "ES",
+      "name": {
+        "en": "Spain",
+        "ar": "إسبانيا"
+      },
+      "flag": "🇪🇸",
+      "count": 58
+    }
+  ],
+  "PRODUCTS": [
+    {
+      "id": "p-blood-guts",
+      "slug": "dy-nutrition-blood-and-guts",
+      "sku": "LF-10150",
+      "vertical": "supplements",
+      "name": {
+        "en": "DY Nutrition Blood & Guts Pre-Workout 380g (20 Servings)",
+        "ar": "بري ورك أوت بلاد آند جتس من DY نيوترشن 380 جم"
+      },
+      "shortDescription": {
+        "en": "High-intensity pre-workout engineered by Dorian Yates with 6000mg Citrulline Malate, Beta-Alanine, and 350mg Caffeine.",
+        "ar": "مكمل طاقة قبل التمرين عالي التركيز بتركيبة دوريان ييتس مع 6000 مجم سيترولين وبيتا ألانين وكافيين 350 مجم."
+      },
+      "description": {
+        "en": "Blood and Guts Pre-Workout is formulated to elevate focus, vascular pump, and muscular endurance during intense resistance training. Each 19g scoop delivers clinical dosages of L-Citrulline Malate, Beta-Alanine, Arginine AKG, and L-Tyrosine for zero-crash performance.",
+        "ar": "تم تصميم مكمل Blood and Guts لرفع التركيز وضخ الدم في العضلات وزيادة التحمل أثناء التمارين الشاقة. كل سكوب 19 جم يحتوي على جرعات مدروسة من الـ L-Citrulline والبيتا ألانين والأرجينين والتيروسين."
+      },
+      "categorySlug": "pre-workout",
+      "categoryName": {
+        "en": "Pre-Workout",
+        "ar": "بري ورك أوت"
+      },
+      "brandSlug": "dy-nutrition",
+      "brandName": "DY Nutrition",
+      "originCode": "UK",
+      "originName": {
+        "en": "United Kingdom",
+        "ar": "المملكة المتحدة"
+      },
+      "originFlag": "🇬🇧",
+      "price": 2200,
+      "salePrice": 1550,
+      "discountPercent": 30,
+      "isHotDeal": true,
+      "isNewArrival": false,
+      "tags": [
+        "pre-workout",
+        "hot-deals",
+        "energy"
+      ],
+      "images": [
+        "/images/mfs/prod-blood-guts.webp",
+        "/images/mfs/prod-blood-guts-label.webp"
+      ],
+      "rating": 4.9,
+      "reviewCount": 42,
+      "stock": 28,
+      "formation": {
+        "en": "Powder",
+        "ar": "بودر"
+      },
+      "serving": "20 Servings (380g)",
+      "weight": "380g",
+      "barcode": "5060644300191",
+      "variants": [
+        {
+          "id": "v-bg-fruit",
+          "label": {
+            "en": "Blueberry / Fruit Punch",
+            "ar": "توت أزرق / فروت بانش"
+          },
+          "sku": "LF-10153",
+          "price": 2200,
+          "salePrice": 1550,
+          "stock": 16,
+          "swatchColor": "#2563EB",
+          "nutritionFacts": {
+            "servingSize": "19g (2 Scoops)",
+            "servingsPerContainer": 20,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "Citrulline Malate (2:1)",
+                  "ar": "سيترولين مالات"
+                },
+                "per100g": "31.5 g",
+                "perServing": "6,000 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "Beta-Alanine",
+                  "ar": "بيتا ألانين"
+                },
+                "per100g": "28.9 g",
+                "perServing": "5,500 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "Arginine AKG",
+                  "ar": "أرجينين AKG"
+                },
+                "per100g": "21.0 g",
+                "perServing": "4,000 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "L-Tyrosine",
+                  "ar": "إل-تيروسين"
+                },
+                "per100g": "2.6 g",
+                "perServing": "500 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "Caffeine Anhydrous",
+                  "ar": "كافيين لا مائي"
+                },
+                "per100g": "1.84 g",
+                "perServing": "350 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "Vitamin B3 (Niacin)",
+                  "ar": "فيتامين B3"
+                },
+                "per100g": "263 mg",
+                "perServing": "50 mg"
+              }
+            ],
+            "ingredients": {
+              "en": "L-Citrulline DL-Malate, Beta-Alanine, L-Arginine Alpha-Ketoglutarate, Anti-Caking Agent, L-Tyrosine, Caffeine Anhydrous, Natural Flavor, Sucralose.",
+              "ar": "إل-سيترولين مالات، بيتا ألانين، إل-أرجينين، إل-تيروسين، كافيين، نكهة طبيعية، سكرالوز."
+            }
+          }
+        },
+        {
+          "id": "v-bg-orange",
+          "label": {
+            "en": "Blood Orange",
+            "ar": "برتقال دموي"
+          },
+          "sku": "LF-10154",
+          "price": 2200,
+          "salePrice": 1550,
+          "stock": 12,
+          "swatchColor": "#EA580C",
+          "nutritionFacts": {
+            "servingSize": "19g (2 Scoops)",
+            "servingsPerContainer": 20,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "Citrulline Malate (2:1)",
+                  "ar": "سيترولين مالات"
+                },
+                "per100g": "31.5 g",
+                "perServing": "6,000 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "Beta-Alanine",
+                  "ar": "بيتا ألانين"
+                },
+                "per100g": "28.9 g",
+                "perServing": "5,500 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "Arginine AKG",
+                  "ar": "أرجينين AKG"
+                },
+                "per100g": "21.0 g",
+                "perServing": "4,000 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "L-Tyrosine",
+                  "ar": "إل-تيروسين"
+                },
+                "per100g": "2.6 g",
+                "perServing": "500 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "Caffeine Anhydrous",
+                  "ar": "كافيين لا مائي"
+                },
+                "per100g": "1.84 g",
+                "perServing": "350 mg"
+              }
+            ],
+            "ingredients": {
+              "en": "L-Citrulline DL-Malate, Beta-Alanine, L-Arginine AKG, L-Tyrosine, Caffeine, Natural Blood Orange Flavor, Sweeteners (Sucralose, Acesulfame K).",
+              "ar": "إل-سيترولين مالات، بيتا ألانين، إل-أرجينين، إل-تيروسين، كافيين، نكهة البرتقال، محليات."
+            }
+          }
+        },
+        {
+          "id": "v-bg-mojito",
+          "label": {
+            "en": "Mojito Lime",
+            "ar": "موهيتو ليمون"
+          },
+          "sku": "LF-10155",
+          "price": 2200,
+          "salePrice": 1550,
+          "stock": 0,
+          "swatchColor": "#24D800"
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-1",
+          "author": "Kareem Mahmoud",
+          "rating": 5,
+          "date": "2026-11-18",
+          "verifiedPurchase": true,
+          "variantLabel": "Blueberry / Fruit Punch",
+          "comment": {
+            "en": "Insane pump and clean focus without jitters. Delivered to Nasr City in 24 hours!",
+            "ar": "ضخ دم ممتاز وتركيز عالي جداً بدون هبوط بعد التمرين. وصلني مدينة نصر في 24 ساعة."
+          },
+          "images": [
+            "/images/mfs/prod-blood-guts.webp"
+          ]
+        },
+        {
+          "id": "rev-2",
+          "author": "Youssef Adel",
+          "rating": 5,
+          "date": "2026-11-10",
+          "verifiedPurchase": true,
+          "variantLabel": "Blood Orange",
+          "comment": {
+            "en": "Original sealed product and verified barcode. Blood orange tastes refreshing.",
+            "ar": "منتج أصلي ومغلف والباركود سليم 100%. طعم البرتقال منعش جداً."
+          }
+        }
+      ],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 9
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 6
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 5
+        },
+        {
+          "branchId": "6-october",
+          "inStock": true,
+          "quantity": 3
+        },
+        {
+          "branchId": "el-haram",
+          "inStock": false,
+          "quantity": 0
+        },
+        {
+          "branchId": "shoubra",
+          "inStock": true,
+          "quantity": 2
+        },
+        {
+          "branchId": "alexandria",
+          "inStock": true,
+          "quantity": 3
+        },
+        {
+          "branchId": "asyut",
+          "inStock": false,
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "id": "p-gold-whey",
+      "slug": "optimum-nutrition-gold-standard-whey-5lb",
+      "sku": "LF-20400",
+      "vertical": "supplements",
+      "name": {
+        "en": "Optimum Nutrition Gold Standard Isolate & Performance Whey",
+        "ar": "أوبتيمم نيوترشن جولد ستاندرد أيزوليت وبيرفورمانس واي"
+      },
+      "shortDescription": {
+        "en": "World's #1 Whey Protein Isolate blend delivering 25g hydrolyzed/isolated protein & 5.5g BCAAs per scoop.",
+        "ar": "الواي بروتين المعزول الأكثر مبيعاً في العالم: 25 جم بروتين صافي و5.5 جم BCAA في كل سكوب."
+      },
+      "description": {
+        "en": "Optimum Nutrition Gold Standard Isolate uses ultra-filtered, hydrolyzed Whey Protein Isolate as the primary source for rapid absorption, minimal carbs & fat, and clean muscle recovery.",
+        "ar": "يعتمد جولد ستاندرد أيزوليت من أوبتيمم نيوترشن على بروتين مصل اللبن المعزول والمحلل لسرعة الامتصاص ودعم بناء العضلات والاستشفاء."
+      },
+      "categorySlug": "protein",
+      "categoryName": {
+        "en": "Protein",
+        "ar": "بروتين"
+      },
+      "brandSlug": "optimum-nutrition",
+      "brandName": "Optimum Nutrition",
+      "originCode": "US",
+      "originName": {
+        "en": "USA",
+        "ar": "الولايات المتحدة"
+      },
+      "originFlag": "🇺🇸",
+      "price": 5800,
+      "salePrice": 4950,
+      "discountPercent": 15,
+      "isHotDeal": true,
+      "isNewArrival": false,
+      "tags": [
+        "protein",
+        "whey",
+        "hot-deals"
+      ],
+      "images": [
+        "/images/mfs/prod-on-isolate.webp",
+        "/images/mfs/prod-on-isolate-label.webp",
+        "/images/mfs/prod-on-perf-whey.webp"
+      ],
+      "rating": 5,
+      "reviewCount": 89,
+      "stock": 34,
+      "formation": {
+        "en": "Powder",
+        "ar": "بودر"
+      },
+      "serving": "24 – 50 Servings",
+      "weight": "740g / 1.95kg",
+      "barcode": "748927028638",
+      "variants": [
+        {
+          "id": "v-on-choc",
+          "label": {
+            "en": "Chocolate Bliss (Isolate 740g)",
+            "ar": "شوكليت بليس (أيزوليت 740 جم)"
+          },
+          "sku": "LF-20401",
+          "price": 3800,
+          "salePrice": 3250,
+          "stock": 20,
+          "swatchColor": "#451A03",
+          "nutritionFacts": {
+            "servingSize": "30g (1 Scoop)",
+            "servingsPerContainer": 24,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "Calories",
+                  "ar": "السعرات الحرارية"
+                },
+                "per100g": "366 kcal",
+                "perServing": "110 kcal"
+              },
+              {
+                "nutrient": {
+                  "en": "Protein",
+                  "ar": "البروتين"
+                },
+                "per100g": "83.3 g",
+                "perServing": "25 g"
+              },
+              {
+                "nutrient": {
+                  "en": "Total Carbohydrates",
+                  "ar": "إجمالي الكربوهيدرات"
+                },
+                "per100g": "3.3 g",
+                "perServing": "1 g"
+              },
+              {
+                "nutrient": {
+                  "en": "Total Fat",
+                  "ar": "إجمالي الدهون"
+                },
+                "per100g": "1.6 g",
+                "perServing": "0.5 g"
+              },
+              {
+                "nutrient": {
+                  "en": "BCAAs",
+                  "ar": "أحماض أمينية متفرعة"
+                },
+                "per100g": "18.3 g",
+                "perServing": "5.5 g"
+              }
+            ],
+            "ingredients": {
+              "en": "Hydrolyzed Whey Protein Isolate, Whey Protein Isolate, Cocoa (Processed with Alkali), Natural & Artificial Flavors, Sunflower Lecithin, Sucralose.",
+              "ar": "واي بروتين أيزوليت محلل، واي بروتين أيزوليت، كاكاو طبيعي، ليسيثين، نكهات طبيعية."
+            }
+          }
+        },
+        {
+          "id": "v-on-perf",
+          "label": {
+            "en": "Chocolate Milkshake (Performance 1.95kg)",
+            "ar": "شوكليت ميلك شيك (1.95 كجم)"
+          },
+          "sku": "LF-20402",
+          "price": 5800,
+          "salePrice": 4950,
+          "stock": 14,
+          "swatchColor": "#78350F",
+          "nutritionFacts": {
+            "servingSize": "38g (1 Scoop)",
+            "servingsPerContainer": 50,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "Calories",
+                  "ar": "السعرات الحرارية"
+                },
+                "per100g": "394 kcal",
+                "perServing": "150 kcal"
+              },
+              {
+                "nutrient": {
+                  "en": "Protein",
+                  "ar": "البروتين"
+                },
+                "per100g": "63.1 g",
+                "perServing": "24 g"
+              },
+              {
+                "nutrient": {
+                  "en": "Total Carbohydrates",
+                  "ar": "إجمالي الكربوهيدرات"
+                },
+                "per100g": "15.7 g",
+                "perServing": "6 g"
+              },
+              {
+                "nutrient": {
+                  "en": "Total Fat",
+                  "ar": "إجمالي الدهون"
+                },
+                "per100g": "7.8 g",
+                "perServing": "3 g"
+              }
+            ],
+            "ingredients": {
+              "en": "Whey Protein Blend (Whey Protein Concentrate, Whey Protein Isolate, Hydrolyzed Whey), Cocoa, Natural Flavor, Sucralose.",
+              "ar": "خليط واي بروتين (كونسنتريت وأيزوليت وهيدروليزد)، كاكاو، سكرالوز."
+            }
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-on-1",
+          "author": "Omar Sherif",
+          "rating": 5,
+          "date": "2026-11-22",
+          "verifiedPurchase": true,
+          "variantLabel": "Chocolate Bliss (Isolate 740g)",
+          "comment": {
+            "en": "Mixes effortlessly in water, zero bloating, authentic ON seal.",
+            "ar": "بيذوب بسرعة جداً في الماء، خفيف على المعدة وأصلي 100%."
+          }
+        }
+      ],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 10
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 8
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 6
+        },
+        {
+          "branchId": "6-october",
+          "inStock": true,
+          "quantity": 4
+        },
+        {
+          "branchId": "el-haram",
+          "inStock": true,
+          "quantity": 2
+        },
+        {
+          "branchId": "shoubra",
+          "inStock": true,
+          "quantity": 2
+        },
+        {
+          "branchId": "alexandria",
+          "inStock": true,
+          "quantity": 2
+        },
+        {
+          "branchId": "asyut",
+          "inStock": false,
+          "quantity": 0
+        }
+      ]
+    },
+    {
+      "id": "p-creatine-redrex",
+      "slug": "red-rex-creatine-monohydrate-300g",
+      "sku": "LF-30100",
+      "vertical": "supplements",
+      "name": {
+        "en": "Red Rex Creatine Monohydrate Unflavored 300g (60 Servings)",
+        "ar": "كرياتين مونوهيدرات ريد ريكس بدون نكهة 300 جم (60 حصة)"
+      },
+      "shortDescription": {
+        "en": "Ultra-pure Big Ramy Labs Red Rex micronized creatine monohydrate for explosive strength & power.",
+        "ar": "كرياتين مونوهيدرات نقي من بيج رامي لابز (60 حصة) لزيادة القوة الانفجارية والاستشفاء العضلي."
+      },
+      "description": {
+        "en": "Red Rex Creatine Monohydrate by Big Ramy Labs boosts ATP regeneration during heavy lifts and sprints. Unflavored and ultra-soluble so it stacks cleanly with any shake or pre-workout.",
+        "ar": "يساعد كرياتين ريد ريكس على إعادة تصنيع الطاقة ATP لرفع الأوزان الثقيلة. بدون نكهة وسهل الذوبان تماماً."
+      },
+      "categorySlug": "creatine",
+      "categoryName": {
+        "en": "Creatine",
+        "ar": "كرياتين"
+      },
+      "brandSlug": "red-rex",
+      "brandName": "Red Rex / Big Ramy Labs",
+      "originCode": "EG",
+      "originName": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "originFlag": "🇪🇬",
+      "price": 1150,
+      "salePrice": 890,
+      "discountPercent": 23,
+      "isHotDeal": true,
+      "isNewArrival": true,
+      "tags": [
+        "creatine",
+        "buy-2-get-1-free",
+        "hot-deals"
+      ],
+      "images": [
+        "/images/mfs/prod-creatine-redrex.webp",
+        "/images/mfs/prod-creatine-redrex-back.webp"
+      ],
+      "rating": 4.8,
+      "reviewCount": 64,
+      "stock": 75,
+      "formation": {
+        "en": "Powder",
+        "ar": "بودر"
+      },
+      "serving": "60 Servings (300g)",
+      "weight": "300g",
+      "barcode": "6224009182011",
+      "variants": [
+        {
+          "id": "v-cr-unflavored",
+          "label": {
+            "en": "Unflavored (300g)",
+            "ar": "بدون نكهة (300 جم)"
+          },
+          "sku": "LF-30101",
+          "price": 1150,
+          "salePrice": 890,
+          "stock": 50,
+          "swatchColor": "#E5E7EB",
+          "nutritionFacts": {
+            "servingSize": "5g (1 Scoop)",
+            "servingsPerContainer": 60,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "Creatine Monohydrate",
+                  "ar": "كرياتين مونوهيدرات"
+                },
+                "per100g": "100 g",
+                "perServing": "5,000 mg"
+              }
+            ],
+            "ingredients": {
+              "en": "100% Pure Micronized Creatine Monohydrate (200 Mesh).",
+              "ar": "100% كرياتين مونوهيدرات نقي ميكرونايزد."
+            }
+          }
+        },
+        {
+          "id": "v-cr-400",
+          "label": {
+            "en": "Strong Muscles 400g (80 Servings)",
+            "ar": "عبوة 400 جم (80 حصة)"
+          },
+          "sku": "LF-30102",
+          "price": 1350,
+          "salePrice": 1050,
+          "stock": 25,
+          "swatchColor": "#24D800",
+          "nutritionFacts": {
+            "servingSize": "5g (1 Scoop)",
+            "servingsPerContainer": 80,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "Creatine Monohydrate",
+                  "ar": "كرياتين مونوهيدرات"
+                },
+                "per100g": "100 g",
+                "perServing": "5,000 mg"
+              }
+            ],
+            "ingredients": {
+              "en": "100% Pure Creatine Monohydrate.",
+              "ar": "100% كرياتين مونوهيدرات نقي."
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 25
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 18
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 12
+        },
+        {
+          "branchId": "6-october",
+          "inStock": true,
+          "quantity": 8
+        },
+        {
+          "branchId": "el-haram",
+          "inStock": true,
+          "quantity": 5
+        },
+        {
+          "branchId": "shoubra",
+          "inStock": true,
+          "quantity": 4
+        },
+        {
+          "branchId": "alexandria",
+          "inStock": true,
+          "quantity": 3
+        },
+        {
+          "branchId": "asyut",
+          "inStock": true,
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "p-nitrotech-whey",
+      "slug": "muscletech-nitrotech-whey-protein-181kg",
+      "sku": "LF-20500",
+      "vertical": "supplements",
+      "name": {
+        "en": "MuscleTech NitroTech Whey Protein 1.81kg (40 Servings)",
+        "ar": "ماسل تك نيتروتك واي بروتين 1.81 كجم (40 حصة)"
+      },
+      "shortDescription": {
+        "en": "30g whey peptides & isolate + 3g creatine monohydrate per scoop for lean muscle and strength.",
+        "ar": "30 جم بروتين واي أيزوليت وببتيدات + 3 جم كرياتين مونوهيدرات في كل سكوب لبناء العضلات والقوة."
+      },
+      "description": {
+        "en": "NitroTech is scientifically engineered with whey peptides & isolate as primary sources, fortified with 3g of pure creatine monohydrate and 6.8g BCAAs per serving.",
+        "ar": "تركيبة متطورة من الواي بروتين المعزول المدعوم بـ 3 جم كرياتين مونوهيدرات و6.8 جم أحماض أمينية متفرعة."
+      },
+      "categorySlug": "protein",
+      "categoryName": {
+        "en": "Protein",
+        "ar": "بروتين"
+      },
+      "brandSlug": "muscletech",
+      "brandName": "MuscleTech",
+      "originCode": "US",
+      "originName": {
+        "en": "USA",
+        "ar": "الولايات المتحدة"
+      },
+      "originFlag": "🇺🇸",
+      "price": 4900,
+      "salePrice": 4150,
+      "discountPercent": 15,
+      "isHotDeal": true,
+      "isNewArrival": false,
+      "tags": [
+        "protein",
+        "hot-deals"
+      ],
+      "images": [
+        "/images/mfs/prod-nitrotech.webp",
+        "/images/mfs/prod-on-isolate-label.webp"
+      ],
+      "rating": 4.9,
+      "reviewCount": 47,
+      "stock": 22,
+      "formation": {
+        "en": "Powder",
+        "ar": "بودر"
+      },
+      "serving": "40 Servings (1.81kg)",
+      "weight": "1.81 kg",
+      "barcode": "631656710915",
+      "variants": [
+        {
+          "id": "v-nt-straw",
+          "label": {
+            "en": "Strawberry",
+            "ar": "فراولة"
+          },
+          "sku": "LF-20501",
+          "price": 4900,
+          "salePrice": 4150,
+          "stock": 22,
+          "swatchColor": "#F43F5E",
+          "nutritionFacts": {
+            "servingSize": "45g (1 Scoop)",
+            "servingsPerContainer": 40,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "Calories",
+                  "ar": "السعرات"
+                },
+                "per100g": "355 kcal",
+                "perServing": "160 kcal"
+              },
+              {
+                "nutrient": {
+                  "en": "Protein",
+                  "ar": "البروتين"
+                },
+                "per100g": "66.6 g",
+                "perServing": "30 g"
+              },
+              {
+                "nutrient": {
+                  "en": "Creatine Monohydrate",
+                  "ar": "كرياتين"
+                },
+                "per100g": "6.6 g",
+                "perServing": "3,000 mg"
+              }
+            ],
+            "ingredients": {
+              "en": "Isolate Protein & Peptide Blend, Creatine Monohydrate, Natural Strawberry Flavor, Sucralose.",
+              "ar": "واي بروتين أيزوليت وببتيدات، كرياتين مونوهيدرات، نكهة الفراولة."
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 7
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 6
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 5
+        },
+        {
+          "branchId": "6-october",
+          "inStock": true,
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "p-meal-chicken-quinoa",
+      "slug": "lion-kitchen-grilled-chicken-quinoa-bowl",
+      "sku": "LF-40100",
+      "vertical": "healthy_meals",
+      "name": {
+        "en": "Lion Fit Kitchen Grilled Herb Chicken & Quinoa Bowl",
+        "ar": "وجبة صدور دجاج مشوية بالأعشاب مع الكينوا من لايون كيتشن"
+      },
+      "shortDescription": {
+        "en": "Chef-prepared fresh high-protein meal: 200g marinated chicken breast, tri-color quinoa, steamed broccoli & lemon.",
+        "ar": "وجبة طازجة عالية البروتين محضرة يومياً: 200 جم صدور دجاج متبلة، كينوا، بروكلي على البخار وليمون."
+      },
+      "description": {
+        "en": "Cooked fresh every morning in Lion Fit Kitchen using zero seed oils and weighed precisely for athletes tracking macros. Delivered chilled in microwave-safe BPA-free containers.",
+        "ar": "تُطهى طازجة صباح كل يوم في مطبخ لايون فيتنس بدون زيوت مهدرجة وبأوزان دقيقة للرياضيين. تصلك مبردة في عبوات آمنة للميكروويف."
+      },
+      "categorySlug": "healthy-meals",
+      "categoryName": {
+        "en": "Healthy Meals",
+        "ar": "وجبات صحية"
+      },
+      "brandSlug": "lion-kitchen",
+      "brandName": "Lion Fit Kitchen",
+      "originCode": "EG",
+      "originName": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "originFlag": "🇪🇬",
+      "price": 225,
+      "salePrice": 185,
+      "discountPercent": 18,
+      "isHotDeal": true,
+      "isNewArrival": true,
+      "tags": [
+        "healthy-meals",
+        "high-protein",
+        "clean-bulking"
+      ],
+      "images": [
+        "/images/prod-meal-chicken.png",
+        "/images/hero-meals.jpg"
+      ],
+      "rating": 4.9,
+      "reviewCount": 53,
+      "stock": 60,
+      "formation": {
+        "en": "Fresh Chilled Meal",
+        "ar": "وجبة طازجة مبردة"
+      },
+      "serving": "1 Meal (380g – 520g)",
+      "weight": "420g",
+      "barcode": "6224009911015",
+      "variants": [
+        {
+          "id": "v-meal-reg",
+          "label": {
+            "en": "Lean Cut (380g • 44g Protein)",
+            "ar": "تنشيف (380 جم • 44 جم بروتين)"
+          },
+          "sku": "LF-40101",
+          "price": 225,
+          "salePrice": 185,
+          "stock": 35,
+          "swatchColor": "#0B7A2F",
+          "mealMacros": {
+            "portionWeight": "380g",
+            "calories": 430,
+            "proteinGrams": 44,
+            "carbsGrams": 36,
+            "fatsGrams": 11,
+            "fiberGrams": 6,
+            "sugarGrams": 3,
+            "allergens": {
+              "en": "Sesame (Tahini drizzle)",
+              "ar": "سمسم (صوص طحينة خفيف)"
+            },
+            "heatingInstructions": {
+              "en": "Peel corner film and microwave on high for 2 minutes, or heat in a non-stick skillet for 3 minutes.",
+              "ar": "افتح طرف الغلاف وسخّن في الميكروويف لمدة دقيقتين أو على طاسة غير لاصقة 3 دقائق."
+            },
+            "ingredients": {
+              "en": "Skinless Chicken Breast (180g), Organic Tri-Color Quinoa, Broccoli Florets, Extra Virgin Olive Oil, Lemon Juice, Rosemary, Garlic, Sea Salt.",
+              "ar": "صدور دجاج مخلي (180 جم)، كينوا ثلاثية الألوان، بروكلي، زيت زيتون بكر، عصير ليمون، روزماري، ثوم، ملح بحري."
+            }
+          }
+        },
+        {
+          "id": "v-meal-bulk",
+          "label": {
+            "en": "Mass Cut (520g • 62g Protein)",
+            "ar": "تضخيم (520 جم • 62 جم بروتين)"
+          },
+          "sku": "LF-40102",
+          "price": 275,
+          "salePrice": 235,
+          "stock": 25,
+          "swatchColor": "#0B3D1C",
+          "mealMacros": {
+            "portionWeight": "520g",
+            "calories": 640,
+            "proteinGrams": 62,
+            "carbsGrams": 64,
+            "fatsGrams": 14,
+            "fiberGrams": 8,
+            "sugarGrams": 4,
+            "allergens": {
+              "en": "Sesame (Tahini drizzle)",
+              "ar": "سمسم (صوص طحينة خفيف)"
+            },
+            "heatingInstructions": {
+              "en": "Peel corner film and microwave on high for 2.5 minutes.",
+              "ar": "افتح طرف الغلاف وسخّن في الميكروويف لمدة دقيقتين ونصف."
+            },
+            "ingredients": {
+              "en": "Skinless Chicken Breast (250g), Tri-Color Quinoa & Basmati Blend, Broccoli Florets, Extra Virgin Olive Oil, Lemon Herb Sauce.",
+              "ar": "صدور دجاج مخلي (250 جم)، خليط كينوا وأرز بسمتي، بروكلي، زيت زيتون بكر، صوص ليمون بالأعشاب."
+            }
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-m1",
+          "author": "Salma Tarek",
+          "rating": 5,
+          "date": "2026-12-01",
+          "verifiedPurchase": true,
+          "variantLabel": "Lean Cut (380g • 44g Protein)",
+          "comment": {
+            "en": "Super tender chicken and accurate macros! Saved me hours of meal prep this week.",
+            "ar": "الفراخ طرية جداً والماكروز مظبوطة بالجرام، وفرت عليا وقت التحضير طول الأسبوع."
+          }
+        }
+      ],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 20
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 20
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 12
+        },
+        {
+          "branchId": "6-october",
+          "inStock": true,
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "id": "p-meal-salmon-sweetpotato",
+      "slug": "lion-kitchen-teriyaki-salmon-sweet-potato",
+      "sku": "LF-40200",
+      "vertical": "healthy_meals",
+      "name": {
+        "en": "Lion Fit Kitchen Glazed Salmon & Roasted Sweet Potato",
+        "ar": "وجبة سلمون ترياكي مع البطاطا الحلوة المشوية من لايون كيتشن"
+      },
+      "shortDescription": {
+        "en": "Rich in Omega-3s: Norwegian salmon fillet glazed in low-sugar teriyaki with roasted sweet potato & green beans.",
+        "ar": "غنية بالأوميجا 3: فيليه سلمون نرويجي بصوص ترياكي خالي من السكر مع بطاطا حلوة وفاصوليا خضراء."
+      },
+      "description": {
+        "en": "A nutrient-dense recovery dinner crafted for optimal omega-3 fatty acids and complex slow-digesting carbs.",
+        "ar": "وجبة مثالية للاستشفاء العضلي وصحة القلب غنية بالأوميجا 3 والكربوهيدرات المعقدة بدون سكر مضاف."
+      },
+      "categorySlug": "healthy-meals",
+      "categoryName": {
+        "en": "Healthy Meals",
+        "ar": "وجبات صحية"
+      },
+      "brandSlug": "lion-kitchen",
+      "brandName": "Lion Fit Kitchen",
+      "originCode": "EG",
+      "originName": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "originFlag": "🇪🇬",
+      "price": 360,
+      "salePrice": 310,
+      "discountPercent": 14,
+      "isHotDeal": false,
+      "isNewArrival": true,
+      "tags": [
+        "healthy-meals",
+        "omega-3",
+        "keto-friendly"
+      ],
+      "images": [
+        "/images/prod-meal-salmon.png",
+        "/images/hero-meals.jpg"
+      ],
+      "rating": 4.9,
+      "reviewCount": 31,
+      "stock": 22,
+      "formation": {
+        "en": "Fresh Chilled Meal",
+        "ar": "وجبة طازجة مبردة"
+      },
+      "serving": "1 Meal (400g)",
+      "weight": "400g",
+      "barcode": "6224009911022",
+      "variants": [
+        {
+          "id": "v-sal-std",
+          "label": {
+            "en": "Standard (400g • 42g Protein)",
+            "ar": "قياسي (400 جم • 42 جم بروتين)"
+          },
+          "sku": "LF-40201",
+          "price": 360,
+          "salePrice": 310,
+          "stock": 22,
+          "swatchColor": "#FB923C",
+          "mealMacros": {
+            "portionWeight": "400g",
+            "calories": 510,
+            "proteinGrams": 42,
+            "carbsGrams": 38,
+            "fatsGrams": 20,
+            "fiberGrams": 7,
+            "sugarGrams": 5,
+            "allergens": {
+              "en": "Fish (Salmon), Soy",
+              "ar": "أسماك (سلمون)، صويا"
+            },
+            "heatingInstructions": {
+              "en": "Microwave for 90 seconds to keep the salmon tender and juicy.",
+              "ar": "سخّن في الميكروويف لمدة 90 ثانية فقط للحفاظ على طراوة السلمون."
+            },
+            "ingredients": {
+              "en": "Norwegian Salmon Fillet (180g), Roasted Sweet Potato Cubes, Steamed Green Beans, Sugar-Free Tamari Glaze.",
+              "ar": "فيليه سلمون نرويجي (180 جم)، مكعبات بطاطا حلوة مشوية، فاصوليا خضراء، صوص تاماري خالي من السكر."
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 10
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 8
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "p-meal-steak-rice",
+      "slug": "lion-kitchen-lean-beef-steak-basmati",
+      "sku": "LF-40300",
+      "vertical": "healthy_meals",
+      "name": {
+        "en": "Lion Fit Kitchen Lean Beef Sirloin & Saffron Basmati",
+        "ar": "وجبة ستيك لحم صافي مع أرز بسمتي بالزعفران من لايون كيتشن"
+      },
+      "shortDescription": {
+        "en": "200g tender grilled beef sirloin strips with steamed saffron basmati rice & grilled asparagus.",
+        "ar": "200 جم شرائح لحم سيرلوين مشوية مع أرز بسمتي بالزعفران وهليون مشوي."
+      },
+      "description": {
+        "en": "High in natural creatine, iron, and bioavailable protein. Prepared with 100% grass-fed lean beef cuts.",
+        "ar": "وجبة غنية بالحديد والكرياتين الطبيعي والبروتين عالي الجودة من لحم بقري خالي من الدهون مشوي على الجريل."
+      },
+      "categorySlug": "healthy-meals",
+      "categoryName": {
+        "en": "Healthy Meals",
+        "ar": "وجبات صحية"
+      },
+      "brandSlug": "lion-kitchen",
+      "brandName": "Lion Fit Kitchen",
+      "originCode": "EG",
+      "originName": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "originFlag": "🇪🇬",
+      "price": 340,
+      "salePrice": 295,
+      "discountPercent": 13,
+      "isHotDeal": false,
+      "isNewArrival": true,
+      "tags": [
+        "healthy-meals",
+        "high-protein",
+        "red-meat"
+      ],
+      "images": [
+        "/images/prod-meal-steak.png",
+        "/images/hero-meals.jpg"
+      ],
+      "rating": 4.8,
+      "reviewCount": 24,
+      "stock": 30,
+      "formation": {
+        "en": "Fresh Chilled Meal",
+        "ar": "وجبة طازجة مبردة"
+      },
+      "serving": "1 Meal (450g)",
+      "weight": "450g",
+      "barcode": "6224009911039",
+      "variants": [
+        {
+          "id": "v-stk-450",
+          "label": {
+            "en": "Athlete Portion (450g • 52g Protein)",
+            "ar": "حجم رياضي (450 جم • 52 جم بروتين)"
+          },
+          "sku": "LF-40301",
+          "price": 340,
+          "salePrice": 295,
+          "stock": 30,
+          "swatchColor": "#7F1D1D",
+          "mealMacros": {
+            "portionWeight": "450g",
+            "calories": 560,
+            "proteinGrams": 52,
+            "carbsGrams": 48,
+            "fatsGrams": 16,
+            "fiberGrams": 5,
+            "sugarGrams": 2,
+            "allergens": {
+              "en": "None",
+              "ar": "لا يوجد"
+            },
+            "heatingInstructions": {
+              "en": "Microwave for 2 minutes on medium-high power.",
+              "ar": "سخّن في الميكروويف لمدة دقيقتين على حرارة متوسطة."
+            },
+            "ingredients": {
+              "en": "Lean Beef Sirloin (200g), Basmati Rice, Saffron Infusion, Grilled Asparagus, Black Peppercorn Jus.",
+              "ar": "لحم سيرلوين خالي الدهون (200 جم)، أرز بسمتي، زعفران، هليون مشوي."
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 12
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 10
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "id": "p-equip-adjustable-dumbbell",
+      "slug": "lion-pro-gear-adjustable-dumbbell-24kg",
+      "sku": "LF-50100",
+      "vertical": "equipment",
+      "name": {
+        "en": "Lion Pro Gear Quick-Select Adjustable Dumbbell (2.5–24 kg)",
+        "ar": "دمبل احترافي قابل للتعديل السريع (2.5 إلى 24 كجم) من لايون برو جير"
+      },
+      "shortDescription": {
+        "en": "Replaces 15 pairs of weights in one compact footprint. Dial-turn mechanism shifts from 2.5 kg to 24 kg in 2 seconds.",
+        "ar": "يغنيك عن 15 زوج من الأوزان في مساحة صغيرة. تغيير سريع للوزن من 2.5 إلى 24 كجم في ثانيتين."
+      },
+      "description": {
+        "en": "Engineered for serious home gyms, featuring hardened steel plates coated in anti-scratch matte nylon, knurled chrome grip, and heavy-duty cradle base.",
+        "ar": "مصمم للجيم المنزلي الاحترافي بأقراص فولاذية مغلفة بمادة مقاومة للخدش والضوضاء، ومقبض كروم مانع للانزلاق."
+      },
+      "categorySlug": "equipment",
+      "categoryName": {
+        "en": "Sports Equipment",
+        "ar": "معدات رياضية"
+      },
+      "brandSlug": "lion-pro-gear",
+      "brandName": "Lion Pro Gear",
+      "originCode": "DE",
+      "originName": {
+        "en": "Germany",
+        "ar": "ألمانيا"
+      },
+      "originFlag": "🇩🇪",
+      "price": 7500,
+      "salePrice": 6250,
+      "discountPercent": 17,
+      "isHotDeal": true,
+      "isNewArrival": true,
+      "tags": [
+        "equipment",
+        "home-gym",
+        "hot-deals"
+      ],
+      "images": [
+        "/images/prod-dumbbell.png",
+        "/images/hero-equipment.jpg"
+      ],
+      "rating": 4.9,
+      "reviewCount": 27,
+      "stock": 16,
+      "formation": {
+        "en": "Steel & Urethane",
+        "ar": "فولاذ ويوريثان"
+      },
+      "serving": "15 Weight Increments",
+      "weight": "24 kg / 40 kg",
+      "barcode": "4009912345678",
+      "variants": [
+        {
+          "id": "v-db-24",
+          "label": {
+            "en": "Single 24 kg (2.5–24 kg)",
+            "ar": "قطعة واحدة 24 كجم"
+          },
+          "sku": "LF-50101",
+          "price": 7500,
+          "salePrice": 6250,
+          "stock": 10,
+          "swatchColor": "#151515",
+          "equipmentSpecs": {
+            "material": {
+              "en": "Hardened Steel Core + Matte Nylon Coating",
+              "ar": "فولاذ مقوى + تغليف نايلون مطفي"
+            },
+            "dimensions": "43 × 21 × 23 cm",
+            "weightOrCapacity": "2.5 kg – 24 kg (15 steps)",
+            "warranty": {
+              "en": "2 Years Frame & Dial Warranty",
+              "ar": "ضمان سنتين على الهيكل وآلية التغيير"
+            },
+            "includedAccessories": {
+              "en": "Heavy-Duty Storage Cradle",
+              "ar": "قاعدة تثبيت صلبة"
+            },
+            "usageLevel": {
+              "en": "Home & Semi-Commercial Gym",
+              "ar": "جيم منزلي وشبه تجاري"
+            }
+          }
+        },
+        {
+          "id": "v-db-40",
+          "label": {
+            "en": "Single 40 kg (5–40 kg)",
+            "ar": "قطعة واحدة 40 كجم"
+          },
+          "sku": "LF-50102",
+          "price": 11200,
+          "salePrice": 9600,
+          "stock": 6,
+          "swatchColor": "#0B7A2F",
+          "equipmentSpecs": {
+            "material": {
+              "en": "Hardened Steel Core + Anti-Shock Urethane",
+              "ar": "فولاذ مقوى + يوريثان مقاوم للصدمات"
+            },
+            "dimensions": "46 × 24 × 25 cm",
+            "weightOrCapacity": "5 kg – 40 kg (17 steps)",
+            "warranty": {
+              "en": "2 Years Frame & Dial Warranty",
+              "ar": "ضمان سنتين على الهيكل وآلية التغيير"
+            },
+            "includedAccessories": {
+              "en": "Reinforced Storage Cradle",
+              "ar": "قاعدة تثبيت مقواة"
+            },
+            "usageLevel": {
+              "en": "Pro Home & Commercial Gym",
+              "ar": "جيم منزلي احترافي وتجاري"
+            }
+          }
+        }
+      ],
+      "reviews": [
+        {
+          "id": "rev-eq-1",
+          "author": "Ahmed Mansour",
+          "rating": 5,
+          "date": "2026-11-28",
+          "verifiedPurchase": true,
+          "variantLabel": "Single 24 kg (2.5–24 kg)",
+          "comment": {
+            "en": "Solid locking click, zero plate rattle. Best investment for my home gym in Zayed.",
+            "ar": "قفل الأوزان ثابت جداً وبدون أي اهتزاز. أفضل استثمار للجيم المنزلي."
+          }
+        }
+      ],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 4
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 4
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 3
+        },
+        {
+          "branchId": "6-october",
+          "inStock": true,
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "p-equip-bench",
+      "slug": "lion-pro-gear-heavy-duty-fid-bench",
+      "sku": "LF-50200",
+      "vertical": "equipment",
+      "name": {
+        "en": "Lion Pro Gear Heavy-Duty Adjustable FID Weight Bench",
+        "ar": "بنش تمارين احترافي متعدد الزوايا (FID) من لايون برو جير"
+      },
+      "shortDescription": {
+        "en": "350 kg weight capacity, 7 back angles & 3 seat positions with commercial-grade steel frame.",
+        "ar": "يتحمل حتى 350 كجم مع 7 زوايا للظهر و3 للمقعد، هيكل فولاذي ثقيل وعجلات نقل."
+      },
+      "description": {
+        "en": "Transition smoothly from decline to flat to 85-degree shoulder press. Built with 11-gauge steel tubing and sweat-resistant PU leather padding.",
+        "ar": "بنش متكامل لتمارين الصدر المسطح والمائل والأكتاف بـ 7 مستويات للظهر، منجد بجلد عالي الكثافة مقاوم للعرق."
+      },
+      "categorySlug": "equipment",
+      "categoryName": {
+        "en": "Sports Equipment",
+        "ar": "معدات رياضية"
+      },
+      "brandSlug": "lion-pro-gear",
+      "brandName": "Lion Pro Gear",
+      "originCode": "DE",
+      "originName": {
+        "en": "Germany",
+        "ar": "ألمانيا"
+      },
+      "originFlag": "🇩🇪",
+      "price": 5400,
+      "salePrice": 4650,
+      "discountPercent": 14,
+      "isHotDeal": false,
+      "isNewArrival": true,
+      "tags": [
+        "equipment",
+        "home-gym",
+        "bench"
+      ],
+      "images": [
+        "/images/prod-bench.png",
+        "/images/hero-equipment.jpg"
+      ],
+      "rating": 4.8,
+      "reviewCount": 19,
+      "stock": 11,
+      "formation": {
+        "en": "Steel Frame & PU Leather",
+        "ar": "هيكل فولاذي وجلد PU"
+      },
+      "serving": "7 Back Angles",
+      "weight": "24 kg (350 kg Rated)",
+      "barcode": "4009912345692",
+      "variants": [
+        {
+          "id": "v-bench-blk",
+          "label": {
+            "en": "Matte Black / Lime Stitch",
+            "ar": "أسود مطفي / تطريز أخضر"
+          },
+          "sku": "LF-50201",
+          "price": 5400,
+          "salePrice": 4650,
+          "stock": 11,
+          "swatchColor": "#151515",
+          "equipmentSpecs": {
+            "material": {
+              "en": "11-Gauge Steel + High-Density PU Leather",
+              "ar": "فولاذ عالي السماكة + جلد صناعي مبطن"
+            },
+            "dimensions": "132 × 54 × 45 cm",
+            "weightOrCapacity": "350 kg Max Load",
+            "warranty": {
+              "en": "3 Years Structural Warranty",
+              "ar": "ضمان 3 سنوات على الهيكل"
+            },
+            "includedAccessories": {
+              "en": "Detachable Leg Hold-Down + Transport Wheels",
+              "ar": "مسند تثبيت للقدم + عجلات نقل"
+            },
+            "usageLevel": {
+              "en": "Commercial & Home Gym",
+              "ar": "جيم تجاري ومنزلي"
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 3
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 3
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "p-bundle-lion-starter",
+      "slug": "bundle-evolve-whey-creatine-meal-starter",
+      "sku": "LF-60100",
+      "vertical": "supplements",
+      "name": {
+        "en": "Bundle (EVOLVE Whey Protein + EVOLVE Creatine + All You Need)",
+        "ar": "باقة التضخيم الشاملة (واي بروتين إيفولف + كرياتين + شيكر)"
+      },
+      "shortDescription": {
+        "en": "Complete performance stack combining EVOLVE Whey Protein, Micronized Creatine, and shaker.",
+        "ar": "باقة متكاملة تجمع بين الواي بروتين والكرياتين الميكرونايزد مع شيكر هدية."
+      },
+      "description": {
+        "en": "Our bestselling all-in-one fitness bundle saves you over 26%. Includes EVOLVE Whey Protein, EVOLVE Micronized Creatine, and shaker.",
+        "ar": "الباقة الأكثر توفيراً ومبيعاً بخصم أكثر من 26%. تشمل واي بروتين + كرياتين 300 جم + شيكر لايون."
+      },
+      "categorySlug": "bundles",
+      "categoryName": {
+        "en": "Power Bundles",
+        "ar": "الباقات المجمعة"
+      },
+      "brandSlug": "red-rex",
+      "brandName": "EVOLVE",
+      "originCode": "EG",
+      "originName": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "originFlag": "🇪🇬",
+      "price": 4600,
+      "salePrice": 3390,
+      "discountPercent": 26,
+      "isHotDeal": true,
+      "isNewArrival": true,
+      "isBundle": true,
+      "bundleBadge": {
+        "en": "BUNDLE SAVE 26%",
+        "ar": "باقة وفر 26%"
+      },
+      "tags": [
+        "bundles",
+        "hot-deals",
+        "protein",
+        "creatine"
+      ],
+      "images": [
+        "/images/mfs/prod-bundle-evolve.webp",
+        "/images/mfs/prod-bundle-yhide.webp"
+      ],
+      "rating": 5,
+      "reviewCount": 38,
+      "stock": 19,
+      "formation": {
+        "en": "Stack Bundle",
+        "ar": "باقة متكاملة"
+      },
+      "serving": "60+ Servings",
+      "weight": "2.5 kg",
+      "barcode": "6224009990011",
+      "variants": [
+        {
+          "id": "v-bnd-choc",
+          "label": {
+            "en": "Chocolate Whey + Unflavored Creatine",
+            "ar": "واي شوكولاتة + كرياتين بدون نكهة"
+          },
+          "sku": "LF-60101",
+          "price": 4600,
+          "salePrice": 3390,
+          "stock": 12,
+          "swatchColor": "#451A03",
+          "nutritionFacts": {
+            "servingSize": "30g Whey + 5g Creatine",
+            "servingsPerContainer": 60,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "Protein per Whey Scoop",
+                  "ar": "البروتين لكل سكوب"
+                },
+                "per100g": "78 g",
+                "perServing": "23.5 g"
+              },
+              {
+                "nutrient": {
+                  "en": "Creatine Monohydrate",
+                  "ar": "كرياتين مونوهيدرات"
+                },
+                "per100g": "100 g",
+                "perServing": "5,000 mg"
+              }
+            ],
+            "ingredients": {
+              "en": "EVOLVE Whey Blend, Pure Creatine Monohydrate.",
+              "ar": "خليط واي بروتين إيفولف، كرياتين مونوهيدرات نقي."
+            }
+          }
+        },
+        {
+          "id": "v-bnd-van",
+          "label": {
+            "en": "Vanilla Whey + Green Apple Creatine",
+            "ar": "واي فانيليا + كرياتين تفاح أخضر"
+          },
+          "sku": "LF-60102",
+          "price": 4600,
+          "salePrice": 3390,
+          "stock": 7,
+          "swatchColor": "#FDE68A"
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 7
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 6
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "p-bcaa-applied",
+      "slug": "applied-nutrition-amino-fuel-390g",
+      "sku": "LF-70100",
+      "vertical": "supplements",
+      "name": {
+        "en": "Applied Nutrition Amino Fuel 390g (30 Servings)",
+        "ar": "أحماض أمينية أمينو فيول من أبلايد نيوترشن 390 جم (30 حصة)"
+      },
+      "shortDescription": {
+        "en": "Sugar-free intra-workout recovery formula with 11g Aminos, BCAAs, L-Glutamine & Electrolytes.",
+        "ar": "تركيبة استشفاء وترطيب أثناء التمرين خالية من السكر مع 11 جم أحماض أمينية وجلوتامين."
+      },
+      "description": {
+        "en": "Designed to be sipped during workouts to prevent muscle breakdown, replenish electrolytes lost in sweat, and speed up recovery.",
+        "ar": "مصمم للشرب أثناء التمرين لمنع الهدم العضلي وتعويض الأملاح والمعادن المفقودة في التعرق."
+      },
+      "categorySlug": "amino-acids",
+      "categoryName": {
+        "en": "Amino Acids",
+        "ar": "أحماض أمينية"
+      },
+      "brandSlug": "applied-nutrition",
+      "brandName": "Applied Nutrition",
+      "originCode": "UK",
+      "originName": {
+        "en": "United Kingdom",
+        "ar": "المملكة المتحدة"
+      },
+      "originFlag": "🇬🇧",
+      "price": 1650,
+      "salePrice": 1290,
+      "discountPercent": 22,
+      "isHotDeal": true,
+      "isNewArrival": false,
+      "tags": [
+        "amino-acids",
+        "recovery",
+        "hot-deals"
+      ],
+      "images": [
+        "/images/mfs/prod-applied-amino.webp"
+      ],
+      "rating": 4.7,
+      "reviewCount": 33,
+      "stock": 40,
+      "formation": {
+        "en": "Powder",
+        "ar": "بودر"
+      },
+      "serving": "30 Servings (390g)",
+      "weight": "390g",
+      "barcode": "5060424709321",
+      "variants": [
+        {
+          "id": "v-ap-icy",
+          "label": {
+            "en": "Fruit Salad",
+            "ar": "فروت سالاد"
+          },
+          "sku": "LF-70101",
+          "price": 1650,
+          "salePrice": 1290,
+          "stock": 22,
+          "swatchColor": "#0284C7",
+          "nutritionFacts": {
+            "servingSize": "13g (1 Scoop)",
+            "servingsPerContainer": 30,
+            "rows": [
+              {
+                "nutrient": {
+                  "en": "BCAA 2:1:1",
+                  "ar": "أحماض أمينية BCAA"
+                },
+                "per100g": "46.1 g",
+                "perServing": "6,000 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "L-Glutamine",
+                  "ar": "إل-جلوتامين"
+                },
+                "per100g": "19.2 g",
+                "perServing": "2,500 mg"
+              },
+              {
+                "nutrient": {
+                  "en": "L-Arginine",
+                  "ar": "إل-أرجينين"
+                },
+                "per100g": "11.5 g",
+                "perServing": "1,500 mg"
+              }
+            ],
+            "ingredients": {
+              "en": "Amino Acid Matrix (L-Leucine, L-Isoleucine, L-Valine, L-Glutamine, L-Arginine), Citric Acid, Natural Flavor.",
+              "ar": "خليط أحماض أمينية متفرعة، إل-جلوتامين، إل-أرجينين، نكهة طبيعية."
+            }
+          }
+        },
+        {
+          "id": "v-ap-pineapple",
+          "label": {
+            "en": "Pineapple & Mango",
+            "ar": "أناناس ومانجو"
+          },
+          "sku": "LF-70102",
+          "price": 1650,
+          "salePrice": 1290,
+          "stock": 18,
+          "swatchColor": "#FACC15"
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 10
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 10
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "id": "p-mass-levrone",
+      "slug": "kevin-levrone-gold-whey-2kg",
+      "sku": "LF-80100",
+      "vertical": "supplements",
+      "name": {
+        "en": "Kevin Levrone Gold Whey 2kg (66 Servings)",
+        "ar": "كيفن ليفرون جولد واي بروتين 2 كجم (66 حصة)"
+      },
+      "shortDescription": {
+        "en": "European premium whey concentrate delivering 22g protein & 4.5g BCAAs per 30g scoop.",
+        "ar": "واي بروتين أوروبي فاخر: 22 جم بروتين صافي و4.5 جم أحماض أمينية BCAA في كل سكوب."
+      },
+      "description": {
+        "en": "Kevin Levrone Gold Whey is formulated with high biological value whey protein concentrate to support lean muscle growth and rapid post-workout recovery.",
+        "ar": "مصمم بمركز بروتين مصل اللبن عالي القيمة الحيوية لدعم نمو العضلات والاستشفاء السريع بعد التمرين."
+      },
+      "categorySlug": "mass-gainers",
+      "categoryName": {
+        "en": "Mass Gainers",
+        "ar": "ماس جينر"
+      },
+      "brandSlug": "kevin-levrone",
+      "brandName": "Kevin Levrone",
+      "originCode": "PL",
+      "originName": {
+        "en": "Poland",
+        "ar": "بولندا"
+      },
+      "originFlag": "🇵🇱",
+      "price": 3650,
+      "salePrice": 3150,
+      "discountPercent": 14,
+      "isHotDeal": false,
+      "isNewArrival": true,
+      "tags": [
+        "protein",
+        "mass-gainers",
+        "bulking"
+      ],
+      "images": [
+        "/images/mfs/prod-levrone-whey.webp",
+        "/images/mfs/prod-levrone-whey-label.webp"
+      ],
+      "rating": 4.8,
+      "reviewCount": 22,
+      "stock": 15,
+      "formation": {
+        "en": "Powder",
+        "ar": "بودر"
+      },
+      "serving": "66 Servings (2 kg)",
+      "weight": "2 kg",
+      "barcode": "5902444251109",
+      "variants": [
+        {
+          "id": "v-kl-choc",
+          "label": {
+            "en": "Rich Chocolate",
+            "ar": "شوكولاتة غنية"
+          },
+          "sku": "LF-80101",
+          "price": 3650,
+          "salePrice": 3150,
+          "stock": 15,
+          "swatchColor": "#451A03"
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 5
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 4
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "p-equip-kettlebell-set",
+      "slug": "lion-pro-gear-competition-kettlebell-16kg",
+      "sku": "LF-50300",
+      "vertical": "equipment",
+      "name": {
+        "en": "Lion Pro Gear Competition Cast Iron Kettlebell",
+        "ar": "كيتل بيل حديد صب احترافي من لايون برو جير"
+      },
+      "shortDescription": {
+        "en": "Powder-coated solid cast iron kettlebell with wide ergonomic handle and flat floor base.",
+        "ar": "كيتل بيل حديد صب قطعة واحدة بطلاء مقاوم للصدأ وقاعدة مسطحة لحماية الأرضية."
+      },
+      "description": {
+        "en": "Crafted from a single cast iron mold with zero welds for lifelong durability. Perfect for kettlebell swings, Turkish get-ups, and HIIT circuits.",
+        "ar": "مصنوع من الحديد الصب قطعة واحدة بدون لحامات لتحمل التمارين المكثفة والـ CrossFit وتمارين الكارديو والقوة."
+      },
+      "categorySlug": "equipment",
+      "categoryName": {
+        "en": "Sports Equipment",
+        "ar": "معدات رياضية"
+      },
+      "brandSlug": "lion-pro-gear",
+      "brandName": "Lion Pro Gear",
+      "originCode": "DE",
+      "originName": {
+        "en": "Germany",
+        "ar": "ألمانيا"
+      },
+      "originFlag": "🇩🇪",
+      "price": 2100,
+      "salePrice": 1750,
+      "discountPercent": 17,
+      "isHotDeal": true,
+      "isNewArrival": false,
+      "tags": [
+        "equipment",
+        "kettlebell",
+        "hot-deals"
+      ],
+      "images": [
+        "/images/prod-kettlebell.png",
+        "/images/hero-equipment.jpg"
+      ],
+      "rating": 4.9,
+      "reviewCount": 15,
+      "stock": 20,
+      "formation": {
+        "en": "Solid Cast Iron",
+        "ar": "حديد صب نقي"
+      },
+      "serving": "12 / 16 / 20 kg",
+      "weight": "16 kg",
+      "barcode": "4009912345888",
+      "variants": [
+        {
+          "id": "v-kb-12",
+          "label": {
+            "en": "12 kg",
+            "ar": "12 كجم"
+          },
+          "sku": "LF-50301",
+          "price": 1650,
+          "salePrice": 1390,
+          "stock": 8,
+          "swatchColor": "#0284C7",
+          "equipmentSpecs": {
+            "material": {
+              "en": "Single-Mold Cast Iron + Powder Coat",
+              "ar": "حديد صب قطعة واحدة + طلاء حراري"
+            },
+            "dimensions": "21 × 18 × 26 cm",
+            "weightOrCapacity": "12 kg",
+            "warranty": {
+              "en": "5 Years Structural Warranty",
+              "ar": "ضمان 5 سنوات"
+            },
+            "includedAccessories": {
+              "en": "Rubber Base Guard",
+              "ar": "قاعدة مطاطية سفلية"
+            },
+            "usageLevel": {
+              "en": "Home, CrossFit & Commercial Gym",
+              "ar": "منزلي، كروس فيت وتجاري"
+            }
+          }
+        },
+        {
+          "id": "v-kb-16",
+          "label": {
+            "en": "16 kg",
+            "ar": "16 كجم"
+          },
+          "sku": "LF-50302",
+          "price": 2100,
+          "salePrice": 1750,
+          "stock": 12,
+          "swatchColor": "#24D800",
+          "equipmentSpecs": {
+            "material": {
+              "en": "Single-Mold Cast Iron + Powder Coat",
+              "ar": "حديد صب قطعة واحدة + طلاء حراري"
+            },
+            "dimensions": "22 × 19 × 28 cm",
+            "weightOrCapacity": "16 kg",
+            "warranty": {
+              "en": "5 Years Structural Warranty",
+              "ar": "ضمان 5 سنوات"
+            },
+            "includedAccessories": {
+              "en": "Rubber Base Guard",
+              "ar": "قاعدة مطاطية سفلية"
+            },
+            "usageLevel": {
+              "en": "Home, CrossFit & Commercial Gym",
+              "ar": "منزلي، كروس فيت وتجاري"
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 6
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 5
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "p-lipo6-black",
+      "slug": "nutrex-lipo-6-black-ultra-concentrate-60-caps",
+      "sku": "LF-90100",
+      "vertical": "supplements",
+      "name": {
+        "en": "Nutrex Lipo-6 Black Ultra Concentrate (60 Black-Caps)",
+        "ar": "حارق الدهون ليبو 6 بلاك ألترا من نيوتركس (60 كبسولة)"
+      },
+      "shortDescription": {
+        "en": "One-pill thermogenic fat burner supporting metabolic rate, appetite control, and clean daytime energy.",
+        "ar": "حارق دهون فائق التركيز بكبسولة واحدة يومياً لرفع معدل الحرق والتحكم في الشهية وزيادة الطاقة."
+      },
+      "description": {
+        "en": "Lipo-6 Black Ultra Concentrate is our most potent one-pill-only thermogenic formula designed to assist fat oxidation alongside a balanced diet.",
+        "ar": "ليبو 6 بلاك ألترا هو التركيبة الحرارية الأقوى لدعم حرق الدهون ورفع معدل الأيض بكبسولة واحدة فقط."
+      },
+      "categorySlug": "weight-management",
+      "categoryName": {
+        "en": "Weight Management",
+        "ar": "تخسيس وحرق دهون"
+      },
+      "brandSlug": "nutrex",
+      "brandName": "Nutrex Research",
+      "originCode": "US",
+      "originName": {
+        "en": "USA",
+        "ar": "الولايات المتحدة"
+      },
+      "originFlag": "🇺🇸",
+      "price": 1950,
+      "salePrice": 1490,
+      "discountPercent": 24,
+      "isHotDeal": true,
+      "isNewArrival": false,
+      "tags": [
+        "weight-management",
+        "fat-burner",
+        "hot-deals"
+      ],
+      "images": [
+        "/images/mfs/prod-lipo6.webp",
+        "/images/mfs/prod-lipo6-back.webp"
+      ],
+      "rating": 4.7,
+      "reviewCount": 41,
+      "stock": 25,
+      "formation": {
+        "en": "Liquid Capsules",
+        "ar": "كبسولات سريعة الامتصاص"
+      },
+      "serving": "60 Servings",
+      "weight": "120g",
+      "barcode": "859400001234",
+      "variants": [
+        {
+          "id": "v-lipo-60",
+          "label": {
+            "en": "60 Black-Caps",
+            "ar": "60 كبسولة"
+          },
+          "sku": "LF-90101",
+          "price": 1950,
+          "salePrice": 1490,
+          "stock": 25,
+          "swatchColor": "#151515"
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 8
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 6
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 5
+        }
+      ]
+    },
+    {
+      "id": "p-omega3-now",
+      "slug": "now-foods-omega-3-1000mg-200-softgels",
+      "sku": "LF-90200",
+      "vertical": "supplements",
+      "name": {
+        "en": "NOW Foods Omega-3 Fish Oil 1000mg (200 Softgels)",
+        "ar": "أوميجا 3 زيت السمك 1000 مجم من ناو فودز (200 كبسولة)"
+      },
+      "shortDescription": {
+        "en": "Molecularly distilled fish oil providing 180mg EPA / 120mg DHA per softgel for heart & joint health.",
+        "ar": "زيت سمك نقي مقطر جزيئياً لدعم صحة القلب والمفاصل والتركيز الذهني."
+      },
+      "description": {
+        "en": "NOW Omega-3 is manufactured under strict quality control standards and tested free of heavy metals and contaminants.",
+        "ar": "منتج نقي ومختبر مخبرياً لخلوه من المعادن الثقيلة، أساسي للرياضيين لدعم المفاصل والقلب وتقليل الالتهابات."
+      },
+      "categorySlug": "health-wellness",
+      "categoryName": {
+        "en": "Health & Wellness",
+        "ar": "الصحة والفيتامينات"
+      },
+      "brandSlug": "now-foods",
+      "brandName": "NOW Foods",
+      "originCode": "US",
+      "originName": {
+        "en": "USA",
+        "ar": "الولايات المتحدة"
+      },
+      "originFlag": "🇺🇸",
+      "price": 1350,
+      "salePrice": 1090,
+      "discountPercent": 19,
+      "isHotDeal": false,
+      "isNewArrival": true,
+      "tags": [
+        "health-wellness",
+        "vitamins",
+        "omega-3"
+      ],
+      "images": [
+        "/images/mfs/prod-now-omega.webp",
+        "/images/mfs/prod-now-omega-label.webp"
+      ],
+      "rating": 4.9,
+      "reviewCount": 57,
+      "stock": 42,
+      "formation": {
+        "en": "Softgels",
+        "ar": "كبسولات جيلاتينية"
+      },
+      "serving": "100 Servings",
+      "weight": "240g",
+      "barcode": "733739016522",
+      "variants": [
+        {
+          "id": "v-now-200",
+          "label": {
+            "en": "200 Softgels",
+            "ar": "200 كبسولة"
+          },
+          "sku": "LF-90201",
+          "price": 1350,
+          "salePrice": 1090,
+          "stock": 42,
+          "swatchColor": "#F59E0B"
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 14
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 10
+        },
+        {
+          "branchId": "sheikh-zayed",
+          "inStock": true,
+          "quantity": 8
+        }
+      ]
+    },
+    {
+      "id": "p-yhide-cookie-dough",
+      "slug": "y-hide-protein-cookie-dough-1200g",
+      "sku": "LF-90300",
+      "vertical": "supplements",
+      "name": {
+        "en": "Y-HIDE Protein Cookie Dough 1.2kg (30 Servings) - Pistachio",
+        "ar": "كوكي دو بروتين واي هايد 1.2 كجم (30 حصة) - فستق"
+      },
+      "shortDescription": {
+        "en": "Guilt-free edible protein cookie dough packed with 20g protein per serving in Pistachio Nuts flavor.",
+        "ar": "سناك بروتين كوكي دو غني بالبروتين (20 جم للحصة) بنكهة الفستق اللذيذة."
+      },
+      "description": {
+        "en": "Treat your sweet cravings without breaking your macros. Ready-to-eat high-protein cookie dough blend.",
+        "ar": "بديل صحي للحلويات غني بالبروتين ومنخفض السكر للاستمتاع به في أي وقت."
+      },
+      "categorySlug": "healthy-groceries",
+      "categoryName": {
+        "en": "Healthy Groceries",
+        "ar": "سناكس ووجبات خفيفة"
+      },
+      "brandSlug": "marvelous-nutrition",
+      "brandName": "Y-HIDE",
+      "originCode": "EG",
+      "originName": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "originFlag": "🇪🇬",
+      "price": 1450,
+      "salePrice": 1190,
+      "discountPercent": 18,
+      "isHotDeal": false,
+      "isNewArrival": true,
+      "tags": [
+        "healthy-groceries",
+        "snacks",
+        "y-hide"
+      ],
+      "images": [
+        "/images/mfs/prod-yhide-cookie.webp"
+      ],
+      "rating": 4.9,
+      "reviewCount": 29,
+      "stock": 30,
+      "formation": {
+        "en": "Protein Snack",
+        "ar": "سناك بروتين"
+      },
+      "serving": "30 Servings (1.2kg)",
+      "weight": "1.2 kg",
+      "barcode": "6224009915501",
+      "variants": [
+        {
+          "id": "v-yh-pistachio",
+          "label": {
+            "en": "Pistachio Nuts",
+            "ar": "فستق"
+          },
+          "sku": "LF-90301",
+          "price": 1450,
+          "salePrice": 1190,
+          "stock": 30,
+          "swatchColor": "#84CC16"
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 10
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 10
+        }
+      ]
+    },
+    {
+      "id": "p-shaker-redrex",
+      "slug": "red-rex-gym-shaker-600ml",
+      "sku": "LF-50900",
+      "vertical": "equipment",
+      "name": {
+        "en": "Red Rex Pro GYM SHAKER 600ml (Leak-Proof)",
+        "ar": "شيكر ريد ريكس احترافي 600 مل مانع للتسريب"
+      },
+      "shortDescription": {
+        "en": "BPA-free 600ml leak-proof protein shaker bottle with stainless mixing mesh.",
+        "ar": "زجاجة شيكر 600 مل خالية من BPA مع شبكة خلط مانعة للتكتل."
+      },
+      "description": {
+        "en": "Heavy-duty gym shaker bottle built for daily protein & pre-workout shakes.",
+        "ar": "شيكر عملي ومتين لتحضير مشروبات البروتين والطاقة بسهولة تامة."
+      },
+      "categorySlug": "accessories",
+      "categoryName": {
+        "en": "Accessories",
+        "ar": "إكسسوارات الجيم"
+      },
+      "brandSlug": "red-rex",
+      "brandName": "Red Rex / Big Ramy Labs",
+      "originCode": "EG",
+      "originName": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "originFlag": "🇪🇬",
+      "price": 350,
+      "salePrice": 250,
+      "discountPercent": 29,
+      "isHotDeal": true,
+      "isNewArrival": true,
+      "tags": [
+        "accessories",
+        "shaker",
+        "hot-deals"
+      ],
+      "images": [
+        "/images/mfs/prod-shaker.webp",
+        "/images/mfs/prod-shaker-2.webp"
+      ],
+      "rating": 4.8,
+      "reviewCount": 44,
+      "stock": 80,
+      "formation": {
+        "en": "BPA-Free Polymer",
+        "ar": "بلاستيك آمن BPA-Free"
+      },
+      "serving": "600 ml",
+      "weight": "180g",
+      "barcode": "6224009919901",
+      "variants": [
+        {
+          "id": "v-sh-blk",
+          "label": {
+            "en": "Matte Black / Red (600ml)",
+            "ar": "أسود / أحمر (600 مل)"
+          },
+          "sku": "LF-50901",
+          "price": 350,
+          "salePrice": 250,
+          "stock": 80,
+          "swatchColor": "#151515",
+          "equipmentSpecs": {
+            "material": {
+              "en": "Food-Grade BPA-Free PP",
+              "ar": "بولي بروبلين آمن خالي من BPA"
+            },
+            "dimensions": "22 × 9 cm",
+            "weightOrCapacity": "600 ml",
+            "warranty": {
+              "en": "6 Months Leak-Proof Seal",
+              "ar": "ضمان 6 شهور ضد التسريب"
+            },
+            "includedAccessories": {
+              "en": "Snap-in Mixing Mesh",
+              "ar": "شبكة خلط داخلية"
+            },
+            "usageLevel": {
+              "en": "Daily Gym & Travel",
+              "ar": "يومي للجيم والسفر"
+            }
+          }
+        }
+      ],
+      "reviews": [],
+      "branchStock": [
+        {
+          "branchId": "nasr-city",
+          "inStock": true,
+          "quantity": 30
+        },
+        {
+          "branchId": "new-cairo",
+          "inStock": true,
+          "quantity": 30
+        }
+      ]
+    }
+  ],
+  "STORE_INFO": {
+    "slogan": "Eat. Train. Roar.",
+    "locationName": "Hulk Gym: سنتر الجوهره، الحى العاشر, First Al Sheikh Zayed, Giza Governorate",
+    "phoneDisplay": "010 80 535726",
+    "phoneRaw": "01080535726",
+    "whatsappUrl": "https://wa.me/201080535726",
+    "instagramUrl": "https://www.instagram.com/lion.fitness.store/",
+    "facebookUrl": "https://facebook.com",
+    "tiktokUrl": "https://tiktok.com",
+    "mapsUrl": "https://maps.google.com/?q=Hulk+Gym+Al+Gohara+Center+District+10+Sheikh+Zayed+Giza"
+  },
+  "STORE_BRANCHES": [
+    {
+      "id": "sheikh-zayed",
+      "slug": "sheikh-zayed",
+      "city": {
+        "en": "Sheikh Zayed, Giza",
+        "ar": "الشيخ زايد، الجيزة"
+      },
+      "name": {
+        "en": "Lion Fitness Store — Hulk Gym (Flagship)",
+        "ar": "لايون فيتنس ستور — هالك جيم (الفرع الرئيسي)"
+      },
+      "address": {
+        "en": "Hulk Gym: سنتر الجوهره، الحى العاشر, First Al Sheikh Zayed, Giza Governorate",
+        "ar": "Hulk Gym: سنتر الجوهره، الحى العاشر، الشيخ زايد الأولى، محافظة الجيزة"
+      },
+      "phone": "010 80 535726",
+      "hours": {
+        "en": "Daily 10:00 AM – 12:00 AM",
+        "ar": "يومياً 10:00 ص – 12:00 م"
+      },
+      "mapsUrl": "https://maps.google.com/?q=Hulk+Gym+Al+Gohara+Center+District+10+Sheikh+Zayed+Giza",
+      "supportsPickup": true,
+      "supportsInstallments": true
+    }
+  ],
+  "SHIPPING_ZONES": [
+    {
+      "id": "pickup",
+      "name": {
+        "en": "Pick up from Hulk Gym Branch",
+        "ar": "استلام من فرع هالك جيم"
+      },
+      "eta": {
+        "en": "Same Day",
+        "ar": "نفس اليوم"
+      },
+      "fee": 0
+    },
+    {
+      "id": "cairo-giza",
+      "name": {
+        "en": "Cairo & Giza (Sheikh Zayed / October)",
+        "ar": "القاهرة والجيزة (الشيخ زايد / أكتوبر)"
+      },
+      "eta": {
+        "en": "Fast Delivery (24–48h)",
+        "ar": "توصيل سريع (24–48 ساعة)"
+      },
+      "fee": 70
+    },
+    {
+      "id": "delta-canal",
+      "name": {
+        "en": "Delta & Canal",
+        "ar": "الدلتا والقناة"
+      },
+      "eta": {
+        "en": "2–5 Days",
+        "ar": "2–5 أيام"
+      },
+      "fee": 80
+    },
+    {
+      "id": "north-upper",
+      "name": {
+        "en": "North Upper Egypt",
+        "ar": "شمال الصعيد"
+      },
+      "eta": {
+        "en": "3–5 Days",
+        "ar": "3–5 أيام"
+      },
+      "fee": 90
+    },
+    {
+      "id": "upper-red-sea",
+      "name": {
+        "en": "Upper Egypt & Red Sea",
+        "ar": "الصعيد والبحر الأحمر"
+      },
+      "eta": {
+        "en": "3–5 Days",
+        "ar": "3–5 أيام"
+      },
+      "fee": 110
+    }
+  ],
+  "FREE_SHIPPING_THRESHOLD": 4000
+}
