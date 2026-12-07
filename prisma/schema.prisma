@@ -1,0 +1,451 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum AuthProvider {
+  EMAIL
+  GOOGLE
+  FACEBOOK
+}
+
+enum ProductVertical {
+  supplements
+  healthy_meals
+  equipment
+}
+
+enum CategoryVertical {
+  supplements
+  healthy_meals
+  equipment
+  deals
+  bundles
+}
+
+enum OfferType {
+  BUNDLE
+  FLASH_DEAL
+  GOAL_STACK
+}
+
+enum SliderPosition {
+  TOP_MARQUEE
+  PROMO_BANNER
+  MIDDLE_SLIDER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+enum ResetRequestStatus {
+  PENDING
+  RESOLVED
+  DISMISSED
+}
+
+model RoleDefinition {
+  id            String   @id @default(uuid())
+  nameEn        String
+  nameAr        String
+  slug          String   @unique
+  descriptionEn String?
+  descriptionAr String?
+  permissions   String[] @default([])
+  isSystem      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  users User[]
+}
+
+model PasswordResetRequest {
+  id         String             @id @default(uuid())
+  email      String
+  fullName   String?
+  phone      String?
+  note       String?
+  status     ResetRequestStatus @default(PENDING)
+  resolvedBy String?
+  resolvedAt DateTime?
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+}
+
+model User {
+  id           String          @id @default(uuid())
+  supabaseId   String?         @unique
+  email        String          @unique
+  passwordHash String?
+  fullName     String?
+  avatarUrl    String?
+  phone        String?
+  provider     AuthProvider    @default(EMAIL)
+  role         UserRole        @default(CUSTOMER)
+  customRoleId String?
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  customRole RoleDefinition? @relation(fields: [customRoleId], references: [id], onDelete: SetNull)
+  orders     Order[]
+  reviews    ProductReview[]
+}
+
+model Category {
+  id             String           @id @default(uuid())
+  slug           String           @unique
+  nameEn         String
+  nameAr         String
+  vertical       CategoryVertical @default(supplements)
+  iconName       String           @default("Dumbbell")
+  railIconImage  String?
+  image          String
+  count          Int              @default(0)
+  featuredOnHome Boolean          @default(true)
+  promoTitleEn   String?
+  promoTitleAr   String?
+  sortOrder      Int              @default(0)
+  isVisible      Boolean          @default(true)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  subcategories SubCategory[]
+  products      Product[]
+}
+
+model SubCategory {
+  id         String   @id @default(uuid())
+  categoryId String
+  slug       String
+  labelEn    String
+  labelAr    String
+  sortOrder  Int      @default(0)
+  isVisible  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, slug])
+}
+
+model Brand {
+  id           String   @id @default(uuid())
+  slug         String   @unique
+  name         String
+  countryEn    String
+  countryAr    String
+  logoText     String
+  logoImage    String?
+  accentColor  String   @default("#0B7A2F")
+  productCount Int      @default(0)
+  sortOrder    Int      @default(0)
+  isVisible    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  products Product[]
+}
+
+model OriginCountry {
+  code      String    @id
+  nameEn    String
+  nameAr    String
+  flag      String
+  count     Int       @default(0)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  products  Product[]
+}
+
+model Branch {
+  id                   String   @id @default(uuid())
+  slug                 String   @unique
+  cityEn               String
+  cityAr               String
+  nameEn               String
+  nameAr               String
+  addressEn            String
+  addressAr            String
+  phone                String
+  hoursEn              String
+  hoursAr              String
+  mapsUrl              String
+  supportsPickup       Boolean  @default(true)
+  supportsInstallments Boolean  @default(true)
+  isActive             Boolean  @default(true)
+  sortOrder            Int      @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  stock BranchStock[]
+}
+
+model Product {
+  id                    String          @id @default(uuid())
+  slug                  String          @unique
+  sku                   String          @unique
+  vertical              ProductVertical @default(supplements)
+  nameEn                String
+  nameAr                String
+  shortDescriptionEn    String
+  shortDescriptionAr    String
+  descriptionEn         String
+  descriptionAr         String
+  categoryId            String
+  brandId               String
+  originCode            String          @default("US")
+  price                 Float
+  salePrice             Float?
+  discountPercent       Int?
+  isHotDeal             Boolean         @default(false)
+  isNewArrival          Boolean         @default(false)
+  isBundle              Boolean         @default(false)
+  bundleBadgeEn         String?
+  bundleBadgeAr         String?
+  bundleItems           Json?
+  tags                  String[]        @default([])
+  images                String[]        @default([])
+  rating                Float           @default(5.0)
+  reviewCount           Int             @default(0)
+  stock                 Int             @default(0)
+  formationEn           String?
+  formationAr           String?
+  serving               String?
+  weight                String?
+  barcode               String?
+  defaultNutrition      Json?
+  defaultMacros         Json?
+  defaultEquipmentSpecs Json?
+  isVisible             Boolean         @default(true)
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  category    Category        @relation(fields: [categoryId], references: [id])
+  brand       Brand           @relation(fields: [brandId], references: [id])
+  origin      OriginCountry   @relation(fields: [originCode], references: [code])
+  variants    ProductVariant[]
+  reviews     ProductReview[]
+  branchStock BranchStock[]
+  orderItems  OrderItem[]
+}
+
+model ProductVariant {
+  id             String   @id @default(uuid())
+  productId      String
+  labelEn        String
+  labelAr        String
+  sku            String   @unique
+  price          Float
+  salePrice      Float?
+  stock          Int      @default(0)
+  swatchColor    String?
+  nutritionFacts Json?
+  mealMacros     Json?
+  equipmentSpecs Json?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model BranchStock {
+  id        String   @id @default(uuid())
+  productId String
+  branchId  String
+  inStock   Boolean  @default(true)
+  quantity  Int      @default(0)
+  updatedAt DateTime @updatedAt
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  branch  Branch  @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, branchId])
+}
+
+model ProductReview {
+  id               String   @id @default(uuid())
+  productId        String
+  userId           String?
+  author           String
+  rating           Int      @default(5)
+  date             String
+  verifiedPurchase Boolean  @default(true)
+  variantLabel     String?
+  commentEn        String
+  commentAr        String
+  images           String[] @default([])
+  isApproved       Boolean  @default(true)
+  createdAt        DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model OfferBundle {
+  id              String    @id @default(uuid())
+  slug            String    @unique
+  titleEn         String
+  titleAr         String
+  subtitleEn      String?
+  subtitleAr      String?
+  badgeEn         String?
+  badgeAr         String?
+  type            OfferType @default(BUNDLE)
+  discountPercent Int?
+  bundlePrice     Float?
+  originalPrice   Float?
+  image           String?
+  productSlugs    String[]  @default([])
+  startsAt        DateTime?
+  endsAt          DateTime?
+  isVisible       Boolean   @default(true)
+  sortOrder       Int       @default(0)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model HeroCarouselSlide {
+  id         String   @id @default(uuid())
+  image      String
+  altEn      String
+  altAr      String
+  href       String   @default("/shop")
+  badgeEn    String?
+  badgeAr    String?
+  titleEn    String
+  titleAr    String
+  subtitleEn String?
+  subtitleAr String?
+  ctaEn      String   @default("Shop Now")
+  ctaAr      String   @default("تسوق الآن")
+  sortOrder  Int      @default(0)
+  isVisible  Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model SliderItem {
+  id          String         @id @default(uuid())
+  textEn      String
+  textAr      String
+  highlightEn String?
+  highlightAr String?
+  linkUrl     String?
+  bgColor     String?
+  textColor   String?
+  position    SliderPosition @default(TOP_MARQUEE)
+  sortOrder   Int            @default(0)
+  isVisible   Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model PromoPoster {
+  id        String   @id @default(uuid())
+  titleEn   String
+  titleAr   String
+  image     String
+  href      String   @default("/shop")
+  sortOrder Int      @default(0)
+  isVisible Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model SiteSettings {
+  id                      String   @id @default("default")
+  storeNameEn             String   @default("Lion Fitness Store")
+  storeNameAr             String   @default("لايون فيتنس ستور")
+  slogan                  String   @default("Eat. Train. Roar.")
+  phoneDisplay            String   @default("010 80 535726")
+  phoneRaw                String   @default("01080535726")
+  email                   String   @default("support@lionfitness.eg")
+  locationNameEn          String   @default("Hulk Gym: Al Gohara Center, District 10, First Al Sheikh Zayed, Giza")
+  locationNameAr          String   @default("Hulk Gym: سنتر الجوهره، الحى العاشر، الشيخ زايد الأولى، الجيزة")
+  mapsUrl                 String   @default("https://maps.google.com/?q=Hulk+Gym+Al+Gohara+Center+District+10+Sheikh+Zayed+Giza")
+  whatsappUrl             String   @default("https://wa.me/201080535726")
+  instagramUrl            String   @default("https://www.instagram.com/lion.fitness.store/")
+  facebookUrl             String   @default("https://facebook.com")
+  tiktokUrl               String   @default("https://tiktok.com")
+  youtubeUrl              String?
+  customSocialLinks       Json?
+  freeShippingThreshold   Float    @default(4000)
+  shippingZones           Json?
+  navItems                Json?
+  trustBadges             Json?
+  showHeroCarousel        Boolean  @default(true)
+  showAnnouncementSlider  Boolean  @default(true)
+  announcementSliderSpeed Int      @default(38)
+  showPromoPosters        Boolean  @default(true)
+  showCategoriesCarousel  Boolean  @default(true)
+  showTopOffers           Boolean  @default(true)
+  showGoalStacks          Boolean  @default(true)
+  showKitchenSpotlight    Boolean  @default(true)
+  showEquipmentSpotlight  Boolean  @default(true)
+  showNewArrivals         Boolean  @default(true)
+  showBrandsSection       Boolean  @default(true)
+  showBranchSection       Boolean  @default(true)
+  primaryColor            String   @default("#0B7A2F")
+  accentColor             String   @default("#D9FF00")
+  metaTitleEn             String   @default("Lion Fitness Store | Supplements, Healthy Meals & Sports Equipment")
+  metaTitleAr             String   @default("لايون فيتنس ستور | مكملات غذائية، وجبات صحية ومعدات رياضية")
+  metaDescriptionEn       String   @default("Egypt's premier destination for certified sports supplements, fresh macro-counted healthy meals, and pro-grade fitness equipment.")
+  metaDescriptionAr       String   @default("وجهتك الأولى في مصر للمكملات الغذائية الأصلية، الوجبات الصحية المحسوبة، والمعدات الرياضية الاحترافية.")
+  updatedAt               DateTime @updatedAt
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  orderNumber    String      @unique
+  userId         String?
+  customerName   String
+  customerPhone  String
+  customerEmail  String?
+  shippingZoneId String
+  address        String
+  city           String
+  notes          String?
+  subtotal       Float
+  shippingFee    Float
+  total          Float
+  status         OrderStatus @default(PENDING)
+  paymentMethod  String      @default("COD")
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  user  User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items OrderItem[]
+}
+
+model OrderItem {
+  id           String  @id @default(uuid())
+  orderId      String
+  productId    String?
+  productName  String
+  variantLabel String?
+  quantity     Int
+  unitPrice    Float
+  totalPrice   Float
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+}

@@ -1,0 +1,217 @@
+import {
+  BadRequestException,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { AuthProvider, User } from '@prisma/client';
+import { createHmac, scryptSync, timingSafeEqual } from 'crypto';
+import { PrismaService } from '../prisma/prisma.service';
+import { SupabaseService } from '../supabase/supabase.service';
+import {
+  LoginDto,
+  OAuthExchangeDto,
+  OAuthUrlDto,
+  RefreshTokenDto,
+  RegisterDto,
+} from './dto/auth.dto';
+
+@Injectable()
+export class AuthService {
+  constructor(
+    private readonly supabase: SupabaseService,
+    private readonly prisma: PrismaService,
+    private readonly config: ConfigService,
+  ) {}
+
+  private async syncUserFromSupabase(
+    sbUser: {
+      id: string;
+      email?: string;
+      app_metadata?: Record<string, unknown>;
+      user_metadata?: Record<string, unknown>;
+    },
+    fallbackPhone?: string,
+  ): Promise<User> {
+    const rawProvider = String(
+      sbUser.app_metadata?.provider || 'email',
+    ).toUpperCase();
+    const provider: AuthProvider =
+      rawProvider === 'GOOGLE'
+        ? AuthProvider.GOOGLE
+        : rawProvider === 'FACEBOOK'
+          ? AuthProvider.FACEBOOK
+          : AuthProvider.EMAIL;
+
+    const email = sbUser.email ?? `${sbUser.id}@oauth.lionfitness.eg`;
+    const fullName =
+      (sbUser.user_metadata?.full_name as string | undefined) ||
+      (sbUser.user_metadata?.name as string | undefined) ||
+      null;
+    const avatarUrl =
+      (sbUser.user_metadata?.avatar_url as string | undefined) ||
+      (sbUser.user_metadata?.picture as string | undefined) ||
+      null;
+
+    return this.prisma.user.upsert({
+      where: { supabaseId: sbUser.id },
+      update: {
+        email,
+        fullName: fullName ?? undefined,
+        avatarUrl: avatarUrl ?? undefined,
+        phone: fallbackPhone ?? undefined,
+        provider,
+      },
+      create: {
+        supabaseId: sbUser.id,
+        email,
+        fullName,
+        avatarUrl,
+        phone: fallbackPhone ?? null,
+        provider,
+      },
+    });
+  }
+
+  async register(dto: RegisterDto) {
+    const { data, error } = await this.supabase.getClient().auth.signUp({
+      email: dto.email,
+      password: dto.password,
+      options: {
+        data: {
+          full_name: dto.fullName,
+          phone: dto.phone,
+        },
+      },
+    });
+
+    if (error) {
+      throw new BadRequestException(error.message);
+    }
+
+    const user = data.user
+      ? await this.syncUserFromSupabase(data.user, dto.phone)
+      : null;
+
+    return {
+      user,
+      session: data.session,
+      requiresEmailConfirmation: !data.session,
+    };
+  }
+
+  async login(dto: LoginDto) {
+    const { data, error } = await this.supabase
+      .getClient()
+      .auth.signInWithPassword({
+        email: dto.email,
+        password: dto.password,
+      });
+
+    if (error || !data.user || !data.session) {
+      throw new UnauthorizedException(
+        error?.message || 'Invalid email or password',
+      );
+    }
+
+    const user = await this.syncUserFromSupabase(data.user);
+    return { user, session: data.session };
+  }
+
+  async getOAuthUrl(dto: OAuthUrlDto) {
+    const defaultRedirect = `${this.config.get<string>('FRONTEND_URL') || 'http://localhost:3000'}/account`;
+    const { data, error } = await this.supabase
+      .getClient()
+      .auth.signInWithOAuth({
+        provider: dto.provider,
+        options: {
+          redirectTo: dto.redirectTo || defaultRedirect,
+        },
+      });
+
+    if (error || !data.url) {
+      throw new BadRequestException(
+        error?.message || `Failed to initiate ${dto.provider} OAuth`,
+      );
+    }
+
+    return { provider: dto.provider, url: data.url };
+  }
+
+  async exchangeOAuthCode(dto: OAuthExchangeDto) {
+    const { data, error } = await this.supabase
+      .getClient()
+      .auth.exchangeCodeForSession(dto.code);
+
+    if (error || !data.user || !data.session) {
+      throw new UnauthorizedException(
+        error?.message || 'Failed to exchange OAuth code for session',
+      );
+    }
+
+    const user = await this.syncUserFromSupabase(data.user);
+    return { user, session: data.session };
+  }
+
+  async refreshSession(dto: RefreshTokenDto) {
+    const { data, error } = await this.supabase
+      .getClient()
+      .auth.refreshSession({ refresh_token: dto.refreshToken });
+
+    if (error || !data.session) {
+      throw new UnauthorizedException(
+        error?.message || 'Failed to refresh session',
+      );
+    }
+
+    const user = data.user ? await this.syncUserFromSupabase(data.user) : null;
+    return { user, session: data.session };
+  }
+
+  private verifyPassword(password: string, storedHash: string): boolean {
+    const [salt, hash] = storedHash.split(':');
+    if (!salt || !hash) return false;
+    const derived = scryptSync(password, salt, 64);
+    const hashBuf = Buffer.from(hash, 'hex');
+    if (derived.length !== hashBuf.length) return false;
+    return timingSafeEqual(derived, hashBuf);
+  }
+
+  private signAdminToken(userId: string): string {
+    const secret =
+      this.config.get<string>('SUPABASE_SERVICE_ROLE_KEY') ||
+      'lion-fitness-admin-secret';
+    const payload = Buffer.from(
+      JSON.stringify({ sub: userId, exp: Date.now() + 7 * 24 * 60 * 60 * 1000 }),
+    ).toString('base64url');
+    const sig = createHmac('sha256', secret).update(payload).digest('base64url');
+    return `lfadmin.${payload}.${sig}`;
+  }
+
+  async adminLogin(dto: LoginDto) {
+    const email = dto.email.trim().toLowerCase();
+    const user = await this.prisma.user.findUnique({
+      where: { email },
+      include: { customRole: true },
+    });
+
+    if (!user || !user.passwordHash || !user.isActive) {
+      throw new UnauthorizedException('Invalid admin credentials');
+    }
+
+    if (!this.verifyPassword(dto.password, user.passwordHash)) {
+      throw new UnauthorizedException('Invalid admin credentials');
+    }
+
+    if (user.role !== 'SUPER_ADMIN' && user.role !== 'ADMIN') {
+      throw new UnauthorizedException('Admin or Super Admin access required');
+    }
+
+    const access_token = this.signAdminToken(user.id);
+    const { passwordHash: _, ...safeUser } = user;
+    return {
+      user: safeUser,
+      session: { access_token },
+    };
+  }
+}
