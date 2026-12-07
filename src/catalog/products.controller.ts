@@ -130,7 +130,10 @@ export class ProductsController {
         brand: true,
         origin: true,
         variants: true,
-        reviews: true,
+        reviews: {
+          where: { isApproved: true },
+          orderBy: { createdAt: 'desc' },
+        },
         branchStock: { include: { branch: true } },
       },
     });

@@ -293,7 +293,7 @@ model ProductReview {
   commentEn        String
   commentAr        String
   images           String[] @default([])
-  isApproved       Boolean  @default(true)
+  isApproved       Boolean  @default(false)
   createdAt        DateTime @default(now())
 
   product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
