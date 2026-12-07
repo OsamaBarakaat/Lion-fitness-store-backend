@@ -28,7 +28,7 @@ export class OrdersController {
 
   @Post()
   @ApiOperation({ summary: 'Create a new order from storefront checkout' })
-  create(
+  async create(
     @Body()
     body: {
       userId?: string;
@@ -41,6 +41,8 @@ export class OrdersController {
       notes?: string;
       subtotal: number;
       shippingFee: number;
+      couponCode?: string;
+      discountAmount?: number;
       total: number;
       paymentMethod?: string;
       items: Array<{
@@ -55,6 +57,16 @@ export class OrdersController {
   ) {
     const orderNumber = `LF-${Date.now().toString().slice(-6)}`;
     const { items, ...orderData } = body;
+
+    if (body.couponCode) {
+      await this.prisma.coupon
+        .updateMany({
+          where: { code: body.couponCode.trim().toUpperCase() },
+          data: { usedCount: { increment: 1 } },
+        })
+        .catch(() => {});
+    }
+
     return this.prisma.order.create({
       data: {
         ...orderData,

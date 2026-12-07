@@ -7,6 +7,7 @@ import {
   UserRole,
   AuthProvider,
   ResetRequestStatus,
+  DiscountType,
 } from '@prisma/client';
 import { randomBytes, scryptSync } from 'crypto';
 import * as fs from 'fs';
@@ -534,6 +535,42 @@ async function main() {
       create: { ...gs, isVisible: true },
     });
   }
+
+  // 9b. Sample Discount Coupons with Expiration Dates
+  const now = Date.now();
+  await prisma.coupon.upsert({
+    where: { code: 'LION15' },
+    update: {},
+    create: {
+      code: 'LION15',
+      titleEn: '15% Off Entire Order',
+      titleAr: 'خصم 15% على إجمالي الطلب',
+      discountType: DiscountType.PERCENTAGE,
+      discountValue: 15,
+      minOrderAmount: 500,
+      maxDiscountAmount: 1000,
+      maxUses: 200,
+      startsAt: new Date(now),
+      expiresAt: new Date(now + 30 * 24 * 60 * 60 * 1000),
+      isActive: true,
+    },
+  });
+  await prisma.coupon.upsert({
+    where: { code: 'ROAR200' },
+    update: {},
+    create: {
+      code: 'ROAR200',
+      titleEn: '200 EGP Off Orders 2,000+',
+      titleAr: 'خصم 200 ج.م للطلبات فوق 2,000 ج.م',
+      discountType: DiscountType.FIXED,
+      discountValue: 200,
+      minOrderAmount: 2000,
+      maxUses: 100,
+      startsAt: new Date(now),
+      expiresAt: new Date(now + 14 * 24 * 60 * 60 * 1000),
+      isActive: true,
+    },
+  });
 
   // 10. Default Roles & Super Admin
   const superRole = await prisma.roleDefinition.upsert({
