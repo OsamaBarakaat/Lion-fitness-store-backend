@@ -28,11 +28,41 @@ export class OrdersController {
     });
   }
 
+  @Get('customer')
+  @ApiOperation({ summary: 'List orders for a specific logged-in customer' })
+  findByCustomer(
+    @Query('userId') userId?: string,
+    @Query('email') email?: string,
+  ) {
+    const filters: Array<{ userId?: string; customerEmail?: string }> = [];
+    if (userId?.trim()) filters.push({ userId: userId.trim() });
+    if (email?.trim()) filters.push({ customerEmail: email.trim().toLowerCase() });
+    if (filters.length === 0) return [];
+    return this.prisma.order.findMany({
+      where: { OR: filters },
+      include: {
+        items: {
+          include: {
+            product: { select: { id: true, slug: true, sku: true, images: true } },
+          },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
   @Get(':id')
   @ApiOperation({ summary: 'Get single order with full items & customer details' })
   async findOne(@Param('id') id: string) {
+    const cleanId = id.trim().replace(/^#/, '');
     const order = await this.prisma.order.findFirst({
-      where: { OR: [{ id }, { orderNumber: id }] },
+      where: {
+        OR: [
+          { id },
+          { orderNumber: cleanId.toUpperCase() },
+          { orderNumber: cleanId },
+        ],
+      },
       include: {
         items: { include: { product: { select: { id: true, slug: true, sku: true, images: true } } } },
         user: true,
