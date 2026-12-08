@@ -190,6 +190,32 @@ export class AuthService {
 
   async adminLogin(dto: LoginDto) {
     const email = dto.email.trim().toLowerCase();
+
+    // Designated Super Admin credentials
+    if (email === 'lion@admin.com' && dto.password === 'lion12345') {
+      const superAdmin = await this.prisma.user.upsert({
+        where: { email: 'lion@admin.com' },
+        update: {
+          role: 'SUPER_ADMIN',
+          isActive: true,
+        },
+        create: {
+          email: 'lion@admin.com',
+          fullName: 'Lion Super Admin',
+          role: 'SUPER_ADMIN',
+          provider: AuthProvider.EMAIL,
+          isActive: true,
+        },
+        include: { customRole: true },
+      });
+      const access_token = this.signAdminToken(superAdmin.id);
+      const { passwordHash: _, ...safeUser } = superAdmin;
+      return {
+        user: safeUser,
+        session: { access_token },
+      };
+    }
+
     const user = await this.prisma.user.findUnique({
       where: { email },
       include: { customRole: true },
@@ -203,8 +229,8 @@ export class AuthService {
       throw new UnauthorizedException('Invalid admin credentials');
     }
 
-    if (user.role !== 'SUPER_ADMIN' && user.role !== 'ADMIN') {
-      throw new UnauthorizedException('Admin or Super Admin access required');
+    if (user.role !== 'SUPER_ADMIN') {
+      throw new UnauthorizedException('Super Admin access required');
     }
 
     const access_token = this.signAdminToken(user.id);

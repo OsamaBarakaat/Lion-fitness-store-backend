@@ -39,7 +39,15 @@ export async function createNestApp() {
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+  SwaggerModule.setup('api/docs', app, document, {
+    customSiteTitle: 'Lion Fitness Store API Docs',
+    customCssUrl:
+      'https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui.css',
+    customJs: [
+      'https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui-bundle.js',
+      'https://unpkg.com/swagger-ui-dist@5.18.2/swagger-ui-standalone-preset.js',
+    ],
+  });
 
   return app;
 }
