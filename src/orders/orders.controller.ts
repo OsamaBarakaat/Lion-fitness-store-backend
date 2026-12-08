@@ -1,7 +1,9 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
+  NotFoundException,
   Param,
   Patch,
   Post,
@@ -24,6 +26,20 @@ export class OrdersController {
       include: { items: true, user: true },
       orderBy: { createdAt: 'desc' },
     });
+  }
+
+  @Get(':id')
+  @ApiOperation({ summary: 'Get single order with full items & customer details' })
+  async findOne(@Param('id') id: string) {
+    const order = await this.prisma.order.findFirst({
+      where: { OR: [{ id }, { orderNumber: id }] },
+      include: {
+        items: { include: { product: { select: { id: true, slug: true, sku: true, images: true } } } },
+        user: true,
+      },
+    });
+    if (!order) throw new NotFoundException('Order not found');
+    return order;
   }
 
   @Post()
@@ -88,5 +104,11 @@ export class OrdersController {
       data: { status: body.status },
       include: { items: true },
     });
+  }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Delete an order' })
+  remove(@Param('id') id: string) {
+    return this.prisma.order.delete({ where: { id } });
   }
 }
