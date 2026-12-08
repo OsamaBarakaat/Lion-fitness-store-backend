@@ -31,12 +31,19 @@ export class OrdersController {
   @Get('customer')
   @ApiOperation({ summary: 'List orders for a specific logged-in customer' })
   findByCustomer(
+    @Query('customerId') customerId?: string,
     @Query('userId') userId?: string,
     @Query('email') email?: string,
   ) {
-    const filters: Array<{ userId?: string; customerEmail?: string }> = [];
+    const filters: Array<{
+      customerId?: string;
+      userId?: string;
+      customerEmail?: string;
+    }> = [];
+    if (customerId?.trim()) filters.push({ customerId: customerId.trim() });
     if (userId?.trim()) filters.push({ userId: userId.trim() });
-    if (email?.trim()) filters.push({ customerEmail: email.trim().toLowerCase() });
+    if (email?.trim())
+      filters.push({ customerEmail: email.trim().toLowerCase() });
     if (filters.length === 0) return [];
     return this.prisma.order.findMany({
       where: { OR: filters },
@@ -77,6 +84,7 @@ export class OrdersController {
   async create(
     @Body()
     body: {
+      customerId?: string;
       userId?: string;
       customerName: string;
       customerPhone: string;

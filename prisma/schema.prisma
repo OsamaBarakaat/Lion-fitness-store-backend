@@ -132,6 +132,21 @@ model User {
   reviews    ProductReview[]
 }
 
+model Customer {
+  id         String       @id @default(uuid())
+  supabaseId String?      @unique
+  email      String       @unique
+  fullName   String?
+  phone      String?
+  avatarUrl  String?
+  provider   AuthProvider @default(EMAIL)
+  isActive   Boolean      @default(true)
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  orders Order[]
+}
+
 model Category {
   id             String           @id @default(uuid())
   slug           String           @unique
@@ -441,6 +456,7 @@ model Order {
   id             String      @id @default(uuid())
   orderNumber    String      @unique
   userId         String?
+  customerId     String?
   customerName   String
   customerPhone  String
   customerEmail  String?
@@ -458,8 +474,9 @@ model Order {
   createdAt      DateTime    @default(now())
   updatedAt      DateTime    @updatedAt
 
-  user  User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
-  items OrderItem[]
+  user     User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customer Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  items    OrderItem[]
 }
 
 model OrderItem {

@@ -25,9 +25,12 @@ export class UsersController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get()
-  @ApiOperation({ summary: 'List all users with roles & custom permissions' })
+  @ApiOperation({ summary: 'List all admin & staff users (separated from customers)' })
   findAll() {
     return this.prisma.user.findMany({
+      where: {
+        role: { in: [UserRole.ADMIN, UserRole.SUPER_ADMIN] },
+      },
       include: {
         customRole: true,
         _count: { select: { orders: true } },

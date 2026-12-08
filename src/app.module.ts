@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { BranchesModule } from './branches/branches.module';
 import { CatalogModule } from './catalog/catalog.module';
 import { ContentModule } from './content/content.module';
+import { CustomersModule } from './customers/customers.module';
 import { OrdersModule } from './orders/orders.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SupabaseModule } from './supabase/supabase.module';
@@ -22,6 +23,7 @@ import { UsersModule } from './users/users.module';
     ContentModule,
     BranchesModule,
     OrdersModule,
+    CustomersModule,
     UsersModule,
     UploadModule,
   ],

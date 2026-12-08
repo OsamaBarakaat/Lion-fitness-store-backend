@@ -4,7 +4,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { AuthProvider, User } from '@prisma/client';
+import { AuthProvider, Customer } from '@prisma/client';
 import { createHmac, scryptSync, timingSafeEqual } from 'crypto';
 import { PrismaService } from '../prisma/prisma.service';
 import { SupabaseService } from '../supabase/supabase.service';
@@ -24,7 +24,7 @@ export class AuthService {
     private readonly config: ConfigService,
   ) {}
 
-  private async syncUserFromSupabase(
+  private async syncCustomerFromSupabase(
     sbUser: {
       id: string;
       email?: string;
@@ -32,7 +32,7 @@ export class AuthService {
       user_metadata?: Record<string, unknown>;
     },
     fallbackPhone?: string,
-  ): Promise<User> {
+  ): Promise<Customer> {
     const rawProvider = String(
       sbUser.app_metadata?.provider || 'email',
     ).toUpperCase();
@@ -43,7 +43,9 @@ export class AuthService {
           ? AuthProvider.FACEBOOK
           : AuthProvider.EMAIL;
 
-    const email = sbUser.email ?? `${sbUser.id}@oauth.lionfitness.eg`;
+    const email = (
+      sbUser.email ?? `${sbUser.id}@oauth.lionfitness.eg`
+    ).toLowerCase();
     const fullName =
       (sbUser.user_metadata?.full_name as string | undefined) ||
       (sbUser.user_metadata?.name as string | undefined) ||
@@ -52,14 +54,33 @@ export class AuthService {
       (sbUser.user_metadata?.avatar_url as string | undefined) ||
       (sbUser.user_metadata?.picture as string | undefined) ||
       null;
+    const metaPhone =
+      (sbUser.user_metadata?.phone as string | undefined) || undefined;
+    const resolvedPhone = fallbackPhone?.trim() || metaPhone?.trim() || undefined;
 
-    return this.prisma.user.upsert({
+    const bySupabaseId = await this.prisma.customer.findUnique({
       where: { supabaseId: sbUser.id },
+    });
+    if (bySupabaseId) {
+      return this.prisma.customer.update({
+        where: { id: bySupabaseId.id },
+        data: {
+          email,
+          fullName: fullName ?? undefined,
+          avatarUrl: avatarUrl ?? undefined,
+          phone: resolvedPhone ?? undefined,
+          provider,
+        },
+      });
+    }
+
+    return this.prisma.customer.upsert({
+      where: { email },
       update: {
-        email,
+        supabaseId: sbUser.id,
         fullName: fullName ?? undefined,
         avatarUrl: avatarUrl ?? undefined,
-        phone: fallbackPhone ?? undefined,
+        phone: resolvedPhone ?? undefined,
         provider,
       },
       create: {
@@ -67,20 +88,27 @@ export class AuthService {
         email,
         fullName,
         avatarUrl,
-        phone: fallbackPhone ?? null,
+        phone: resolvedPhone ?? null,
         provider,
       },
     });
   }
 
   async register(dto: RegisterDto) {
+    const cleanPhone = (dto.phone || '').trim();
+    if (cleanPhone.replace(/\D/g, '').length < 10) {
+      throw new BadRequestException(
+        'Phone number is required (at least 10 digits)',
+      );
+    }
+
     const { data, error } = await this.supabase.getClient().auth.signUp({
       email: dto.email,
       password: dto.password,
       options: {
         data: {
           full_name: dto.fullName,
-          phone: dto.phone,
+          phone: cleanPhone,
         },
       },
     });
@@ -89,12 +117,12 @@ export class AuthService {
       throw new BadRequestException(error.message);
     }
 
-    const user = data.user
-      ? await this.syncUserFromSupabase(data.user, dto.phone)
+    const customer = data.user
+      ? await this.syncCustomerFromSupabase(data.user, cleanPhone)
       : null;
 
     return {
-      user,
+      user: customer,
       session: data.session,
       requiresEmailConfirmation: !data.session,
     };
@@ -114,8 +142,8 @@ export class AuthService {
       );
     }
 
-    const user = await this.syncUserFromSupabase(data.user);
-    return { user, session: data.session };
+    const customer = await this.syncCustomerFromSupabase(data.user);
+    return { user: customer, session: data.session };
   }
 
   async getOAuthUrl(dto: OAuthUrlDto) {
@@ -149,7 +177,7 @@ export class AuthService {
       );
     }
 
-    const user = await this.syncUserFromSupabase(data.user);
+    const user = await this.syncCustomerFromSupabase(data.user);
     return { user, session: data.session };
   }
 
@@ -164,7 +192,9 @@ export class AuthService {
       );
     }
 
-    const user = data.user ? await this.syncUserFromSupabase(data.user) : null;
+    const user = data.user
+      ? await this.syncCustomerFromSupabase(data.user)
+      : null;
     return { user, session: data.session };
   }
 

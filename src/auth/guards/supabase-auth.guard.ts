@@ -81,7 +81,9 @@ export class SupabaseAuthGuard implements CanActivate {
           ? AuthProvider.FACEBOOK
           : AuthProvider.EMAIL;
 
-    const email = sbUser.email ?? `${sbUser.id}@oauth.lionfitness.eg`;
+    const email = (
+      sbUser.email ?? `${sbUser.id}@oauth.lionfitness.eg`
+    ).toLowerCase();
     const fullName =
       (sbUser.user_metadata?.full_name as string | undefined) ||
       (sbUser.user_metadata?.name as string | undefined) ||
@@ -90,29 +92,48 @@ export class SupabaseAuthGuard implements CanActivate {
       (sbUser.user_metadata?.avatar_url as string | undefined) ||
       (sbUser.user_metadata?.picture as string | undefined) ||
       null;
+    const metaPhone =
+      (sbUser.user_metadata?.phone as string | undefined) || undefined;
 
-    const dbUser = await this.prisma.user.upsert({
+    const existing = await this.prisma.customer.findUnique({
       where: { supabaseId: sbUser.id },
-      update: {
-        email,
-        fullName: fullName ?? undefined,
-        avatarUrl: avatarUrl ?? undefined,
-        provider,
-      },
-      create: {
-        supabaseId: sbUser.id,
-        email,
-        fullName,
-        avatarUrl,
-        provider,
-      },
     });
 
-    if (!dbUser.isActive) {
-      throw new UnauthorizedException('User account is disabled');
+    const dbCustomer = existing
+      ? await this.prisma.customer.update({
+          where: { id: existing.id },
+          data: {
+            email,
+            fullName: fullName ?? undefined,
+            avatarUrl: avatarUrl ?? undefined,
+            phone: existing.phone || metaPhone || undefined,
+            provider,
+          },
+        })
+      : await this.prisma.customer.upsert({
+          where: { email },
+          update: {
+            supabaseId: sbUser.id,
+            fullName: fullName ?? undefined,
+            avatarUrl: avatarUrl ?? undefined,
+            phone: metaPhone ?? undefined,
+            provider,
+          },
+          create: {
+            supabaseId: sbUser.id,
+            email,
+            fullName,
+            avatarUrl,
+            phone: metaPhone ?? null,
+            provider,
+          },
+        });
+
+    if (!dbCustomer.isActive) {
+      throw new UnauthorizedException('Customer account is disabled');
     }
 
-    req.user = dbUser;
+    req.user = dbCustomer;
     return true;
   }
 }
