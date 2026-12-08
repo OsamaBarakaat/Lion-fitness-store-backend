@@ -416,6 +416,7 @@ model SiteSettings {
   navItems                Json?
   trustBadges             Json?
   showHeroCarousel        Boolean  @default(true)
+  showPreloader           Boolean  @default(true)
   showAnnouncementSlider  Boolean  @default(true)
   announcementSliderSpeed Int      @default(38)
   showPromoPosters        Boolean  @default(true)
