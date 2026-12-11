@@ -61,6 +61,12 @@ enum ResetRequestStatus {
   DISMISSED
 }
 
+enum ContactMessageStatus {
+  UNREAD
+  READ
+  REPLIED
+}
+
 enum DiscountType {
   PERCENTAGE
   FIXED
@@ -112,6 +118,19 @@ model PasswordResetRequest {
   updatedAt  DateTime           @updatedAt
 }
 
+model ContactMessage {
+  id        String               @id @default(uuid())
+  name      String
+  phone     String
+  email     String?
+  subject   String?
+  message   String
+  status    ContactMessageStatus @default(UNREAD)
+  adminNote String?
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+}
+
 model User {
   id           String          @id @default(uuid())
   supabaseId   String?         @unique
@@ -144,7 +163,8 @@ model Customer {
   createdAt  DateTime     @default(now())
   updatedAt  DateTime     @updatedAt
 
-  orders Order[]
+  orders    Order[]
+  favorites Favorite[]
 }
 
 model Category {
@@ -284,6 +304,20 @@ model Product {
   reviews     ProductReview[]
   branchStock BranchStock[]
   orderItems  OrderItem[]
+  favorites   Favorite[]
+}
+
+model Favorite {
+  id         String   @id @default(uuid())
+  customerId String
+  productId  String
+  createdAt  DateTime @default(now())
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  product  Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([customerId, productId])
+  @@index([customerId])
 }
 
 model ProductVariant {
