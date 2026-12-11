@@ -12,6 +12,16 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { Prisma, ProductVertical } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
+function normalizeSearch(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .trim();
+}
+
 @ApiTags('Catalog — Products, Meals & Equipment')
 @Controller('products')
 export class ProductsController {
@@ -65,17 +75,7 @@ export class ProductsController {
         },
       ];
     }
-    if (q && q.trim()) {
-      const term = q.trim();
-      where.OR = [
-        { nameEn: { contains: term, mode: 'insensitive' } },
-        { nameAr: { contains: term, mode: 'insensitive' } },
-        { shortDescriptionEn: { contains: term, mode: 'insensitive' } },
-        { shortDescriptionAr: { contains: term, mode: 'insensitive' } },
-        { sku: { contains: term, mode: 'insensitive' } },
-        { brand: { name: { contains: term, mode: 'insensitive' } } },
-      ];
-    }
+    const searchTerm = q?.trim() ? normalizeSearch(q.trim()) : '';
 
     let orderBy: Prisma.ProductOrderByWithRelationInput = { reviewCount: 'desc' };
     if (sort === 'rating') orderBy = { rating: 'desc' };
@@ -90,6 +90,49 @@ export class ProductsController {
       variants: true,
       branchStock: { include: { branch: true } },
     };
+
+    if (searchTerm) {
+      const candidates = await this.prisma.product.findMany({
+        where,
+        include,
+        orderBy,
+      });
+
+      const filtered = candidates.filter((p) => {
+        const haystack = [
+          p.nameEn,
+          p.nameAr,
+          p.shortDescriptionEn,
+          p.shortDescriptionAr,
+          p.descriptionEn,
+          p.descriptionAr,
+          p.sku,
+          p.brand?.name,
+          p.category?.nameEn,
+          p.category?.nameAr,
+          ...(p.tags || []),
+        ]
+          .filter(Boolean)
+          .map((s) => normalizeSearch(String(s)))
+          .join(' ');
+        return haystack.includes(searchTerm);
+      });
+
+      if (page || limit) {
+        const pageNum = Math.max(1, Number(page) || 1);
+        const limitNum = Math.min(50, Math.max(1, Number(limit) || 12));
+        const start = (pageNum - 1) * limitNum;
+        return {
+          items: filtered.slice(start, start + limitNum),
+          total: filtered.length,
+          page: pageNum,
+          limit: limitNum,
+          totalPages: Math.max(1, Math.ceil(filtered.length / limitNum)),
+        };
+      }
+
+      return filtered;
+    }
 
     if (page || limit) {
       const pageNum = Math.max(1, Number(page) || 1);
