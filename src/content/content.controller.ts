@@ -232,12 +232,24 @@ export class ContentController {
       }),
     ]);
 
+    const categoriesWithLiveCounts = categories.map((cat) => {
+      let liveCount = 0;
+      if (cat.slug === 'hot-deals') {
+        liveCount = products.filter((p) => p.isHotDeal).length;
+      } else if (cat.slug === 'bundles') {
+        liveCount = products.filter((p) => p.isBundle).length;
+      } else {
+        liveCount = products.filter((p) => p.categoryId === cat.id).length;
+      }
+      return { ...cat, count: liveCount };
+    });
+
     return {
       settings,
       heroSlides,
       sliders,
       promoPosters,
-      categories,
+      categories: categoriesWithLiveCounts,
       brands,
       offers,
       branches,
